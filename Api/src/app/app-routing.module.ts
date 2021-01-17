@@ -6,7 +6,8 @@ const routes: Routes = [
     path: '', loadChildren: () => import('./pages/landing-page/landing-page.module').then(m => m.LandingPageModule),
   },
   {
-    path: 'login', loadChildren: () => import('./pages/example/example.module').then(m => m.ExampleModule),
+    // tslint:disable-next-line:max-line-length
+    path: 'loginsuperadmin', loadChildren: () => import('./pages/superadmin-login/superadmin-login.module').then(m => m.SuperadminLoginModule),
   },
   { path: '**', redirectTo: '/' }
 ];

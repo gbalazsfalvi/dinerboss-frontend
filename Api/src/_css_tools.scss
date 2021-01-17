@@ -1,3 +1,40 @@
+$app-custom-primary: (
+    500: #c59a6b,
+    // $secondary
+    700: #cfa579,
+    // $secondary-active
+    contrast:
+        (
+            100: #cfa579,
+            500: #cfa579,
+            700: #cfa579,
+        ),
+);
+
+$app-custom-secondary: (
+    500: #894e00,
+    // $primary
+    700: #6b3f04,
+    // $primary-active
+    contrast:
+        (
+            100: #cfa579,
+            500: #cfa579,
+            700: #cfa579,
+        ),
+);
+
+$app-custom-warn: (
+    100: #cc1818,
+    500: #ff574d,
+    700: #dd4b47,
+    contrast: (
+        100: #cfa579,
+        500: #cfa579,
+        700: #cfa579,
+    ),
+);
+
 .page-content {
     margin: 15px;
     padding-bottom: 15px;
