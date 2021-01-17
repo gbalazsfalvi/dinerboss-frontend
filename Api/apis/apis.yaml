@@ -1,0 +1,38 @@
+openapi: 3.0.1
+info:
+  description: Api Documentation
+  version: "1.0"
+  title: Api Documentation
+  termsOfService: "urn:tos"
+  contact: {}
+  license:
+    name: Apache 2.0
+    url: "http://www.apache.org/licenses/LICENSE-2.0"
+servers:
+  - url: "{protocol}://{environment}:{port}/{base-path}"
+    variables:
+      protocol:
+        enum:
+          - http
+          - https
+        default: http
+      environment:
+        default: localhost
+        enum:
+          - localhost
+      port:
+        enum:
+          - "80"
+          - "8080"
+          - "8180"
+          - "8280"
+        default: "8080"
+      base-path:
+        default: dinnerboss/service
+paths:
+
+  #Test
+  /admin/create:
+    $ref: './admin/admin.yaml#/paths/~1admin~1create'
+  /admin/getbyemail:
+    $ref: './admin/admin.yaml#/paths/~1admin~1getbyemail'
