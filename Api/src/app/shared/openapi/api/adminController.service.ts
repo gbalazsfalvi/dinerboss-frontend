@@ -21,6 +21,8 @@ import { CreateAdminRequest } from '../model/models';
 import { CreateAdminResponse } from '../model/models';
 import { GetAdminRequest } from '../model/models';
 import { GetAdminResponse } from '../model/models';
+import { LoginAdminRequest } from '../model/models';
+import { LoginAdminResponse } from '../model/models';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -180,6 +182,57 @@ export class AdminControllerService {
 
         return this.httpClient.post<GetAdminResponse>(`${this.configuration.basePath}/admin/getbyemail`,
             getAdminRequest,
+            {
+                responseType: <any>responseType,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * @param loginAdminRequest 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public loginSuperadmin(loginAdminRequest?: LoginAdminRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<LoginAdminResponse>;
+    public loginSuperadmin(loginAdminRequest?: LoginAdminRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpResponse<LoginAdminResponse>>;
+    public loginSuperadmin(loginAdminRequest?: LoginAdminRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpEvent<LoginAdminResponse>>;
+    public loginSuperadmin(loginAdminRequest?: LoginAdminRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json'}): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        let httpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (httpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            httpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType: 'text' | 'json' = 'json';
+        if(httpHeaderAcceptSelected && httpHeaderAcceptSelected.startsWith('text')) {
+            responseType = 'text';
+        }
+
+        return this.httpClient.post<LoginAdminResponse>(`${this.configuration.basePath}/superadmin/login`,
+            loginAdminRequest,
             {
                 responseType: <any>responseType,
                 withCredentials: this.configuration.withCredentials,

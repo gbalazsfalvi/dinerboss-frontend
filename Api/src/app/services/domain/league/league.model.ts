@@ -5,7 +5,7 @@ export interface League {
     name: string;
 }
 
-export interface LeagueDetails{
+export interface LeagueDetails {
     id: number;
     name: string;
 }

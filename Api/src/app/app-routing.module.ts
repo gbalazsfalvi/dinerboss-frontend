@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { SuperadminGuard } from './pages/example/superadmin.guard';
+import { SuperadminLayoutComponent } from './pages/superadmin/superadmin-layout/superadmin-layout.component';
 
 const routes: Routes = [
   {
@@ -8,6 +10,14 @@ const routes: Routes = [
   {
     // tslint:disable-next-line:max-line-length
     path: 'loginsuperadmin', loadChildren: () => import('./pages/superadmin-login/superadmin-login.module').then(m => m.SuperadminLoginModule),
+  },
+  {
+    path: 'superadmin', component: SuperadminLayoutComponent, canActivate: [SuperadminGuard], children: [
+      {
+        path: '', loadChildren: () => import('./pages/superadmin/superadmin.module').then(m => m.SuperadminModule),
+
+      }
+    ]
   },
   { path: '**', redirectTo: '/' }
 ];

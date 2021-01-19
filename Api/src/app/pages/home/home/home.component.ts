@@ -15,13 +15,9 @@ export class HomeComponent implements OnInit {
   greeting = {};
 
   constructor(private app: LeagueService, private http: HttpClient) {
-    http.get('resource').subscribe(data => this.greeting = data);
   }
   ngOnInit(): void {
-    this.app.getById('a@b.hu').subscribe((resp) => {
-      console.log(resp);
 
-    })
   }
 
   // tslint:disable-next-line:typedef

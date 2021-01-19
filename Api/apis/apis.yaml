@@ -31,7 +31,10 @@ servers:
         default: dinnerboss/service
 paths:
 
-  #Test
+  #Authentication
+  /superadmin/login:
+    $ref: './admin/auth.yaml#/paths/~1superadmin~1login'
+  #Superadmin
   /admin/create:
     $ref: './admin/admin.yaml#/paths/~1admin~1create'
   /admin/getbyemail:

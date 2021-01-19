@@ -1,0 +1,56 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /superadmin/login:
+    post:
+      tags:
+        - admin-controller
+      operationId: loginSuperadmin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginAdminRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginAdminResponse"
+
+components:
+  schemas:
+    LoginAdminRequest:
+      type: object
+      properties:
+        adminEmail:
+          $ref: '../common/common.yaml#/components/schemas/email'
+        password:
+          $ref: '../common/common.yaml#/components/schemas/password'
+    LoginAdminResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            admin:
+              $ref: '#/components/schemas/AdminProfile'
+    AdminProfile:
+      type: object
+      properties:
+
+        password:
+          $ref: '../common/common.yaml#/components/schemas/password'
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        email:
+          $ref: '../common/common.yaml#/components/schemas/email'
+        pincode:
+          type: integer
+          format: int64

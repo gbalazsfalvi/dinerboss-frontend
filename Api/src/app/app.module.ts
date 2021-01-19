@@ -6,9 +6,9 @@ import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedModule } from './shared/shared.module';
-import { DomainModule } from './services/domain/domain.module';
-import { FlexLayoutModule } from '@angular/flex-layout';
-
+import { LayoutModule } from '@angular/cdk/layout';
+import { CurrentSuperadminService } from './services/auth/current-superadmin.service';
+import { ExampleModule } from './pages/example/example.module';
 @NgModule({
   declarations: [
     AppComponent,
@@ -19,9 +19,9 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     HttpClientModule,
     SharedModule,
     BrowserAnimationsModule,
-
+    LayoutModule,
   ],
-  providers: [],
+  providers: [CurrentSuperadminService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
