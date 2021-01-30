@@ -1,3 +1,136 @@
+.mat-column-id {
+    $width: 80px;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+}
+
+.mat-column-select {
+    overflow: initial;
+    width: max-content;
+    max-width: 3rem;
+}
+
+.mat-row {
+    &:hover {
+        background-color: #c59a6b;
+        .mat-cell {
+            color: #cac6c1;
+            span,
+            small {
+                color: #e6ded6;
+            }
+        }
+        * > .mat-icon {
+            color: #020101;
+        }
+    } // .mat-row:hover
+
+    &.selected {
+        background-color: #c59a6b;
+        &:hover {
+            background-color: #bd7e3f;
+        }
+
+        .mat-cell {
+            color: #703e0d;
+            span,
+            small {
+                color: #8f7964;
+            }
+        }
+        .mat-icon {
+            color: #020101;
+        }
+    } // .mat-row.selected
+}
+
+.table-toolbar {
+    // margin: 0px 10px 0 10px;
+    button {
+        margin-right: 5px;
+    }
+}
+
+.dialog-buttons {
+    margin-left: auto;
+}
+
+.success-dialog {
+    background-color: green;
+    z-index: 99999;
+}
+
+.error-dialog {
+    background-color: red;
+}
+
+.mat-snack-bar-container {
+    text-align: center;
+}
+
+.mat-simple-snackbar {
+    display: inline-block !important;
+}
+.create-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.create-container > * {
+    padding: 10px;
+}
+
+.mat-form-field {
+    margin-left: 10px;
+    width: 48%;
+}
+
+.licence-remove {
+    cursor: pointer;
+}
+
+@media only screen and (max-width: 600px) {
+    .mat-form-field {
+        width: 100%;
+    }
+}
+
+.buttons-content {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.buttons-content > * {
+    margin-left: 5px;
+}
+
+.stepper-buttons-content {
+    margin-top: 10px;
+}
+
+.detail-stepper {
+    font-weight: normal !important;
+    width: 100%;
+    mat-label {
+        font-weight: bold;
+        color: lightblue;
+    }
+}
+
+.detail-content-complete {
+    float: left !important;
+    padding: 10px;
+    margin-right: 10px;
+    width: 44%;
+}
+
+hr {
+    border: none !important;
+    border-bottom: 1px solid lightgray !important;
+}
+
 /*!
  * Bootstrap v4.3.1 (https://getbootstrap.com/)
  * Copyright 2011-2019 The Bootstrap Authors

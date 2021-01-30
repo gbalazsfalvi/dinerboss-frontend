@@ -15,7 +15,7 @@ const routes: Routes = [
     path: 'superadmin', component: SuperadminLayoutComponent, canActivate: [SuperadminGuard], children: [
       {
         // tslint:disable-next-line:max-line-length
-        path: '', loadChildren: () => import('./pages/superadmin/superadmin.module').then(m => m.SuperadminModule), canActivate: [SuperadminGuard],
+        path: '', loadChildren: () => import('./pages/superadmin/superadmin.module').then(m => m.SuperadminModule),
 
       }
     ]

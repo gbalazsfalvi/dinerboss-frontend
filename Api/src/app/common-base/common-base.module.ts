@@ -9,6 +9,7 @@ import { MaterialModule } from '../shared/material/material.module';
 import { CtPageContentDirective } from './base-page/page-content.directive';
 import { CtPageHeaderDirective } from './base-page/page-header.directive';
 import { CtPageFooterDirective } from './base-page/page-footer.directive';
+import { ConfirmDeleteComponent } from './confirm-delete/confirm-delete.component';
 
 
 
@@ -16,7 +17,8 @@ import { CtPageFooterDirective } from './base-page/page-footer.directive';
   declarations: [BasePageComponent, BreadcrumbComponent,
     CtPageHeaderDirective,
     CtPageContentDirective,
-    CtPageFooterDirective],
+    CtPageFooterDirective,
+    ConfirmDeleteComponent],
   imports: [
     CommonModule,
     MaterialModule,

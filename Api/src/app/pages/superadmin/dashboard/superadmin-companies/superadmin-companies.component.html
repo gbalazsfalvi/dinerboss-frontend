@@ -7,12 +7,17 @@
 
         <button mat-raised-button (click)="loadDataSource()">
             <mat-icon>refresh</mat-icon>
-            <mat-label [translate]="'action.refresh'">Frissítés</mat-label>
+            <mat-label>Frissítés</mat-label>
         </button>
         <span class="fill-remaining-space"></span>
 
     </div>
 </mat-toolbar>
+<mat-form-field floatLabel="never" class="width-40 col-lg-3">
+    <mat-icon color="primary" class="margin-right-5" matPrefix>search</mat-icon>
+    <input [placeholder]="'Név'" matInput [formControl]="searchValueForm">
+
+</mat-form-field>
 <mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
     <!-- Checkbox Column default -->
     <ng-container matColumnDef="select">
@@ -68,13 +73,13 @@
 
     <ng-container matColumnDef="actions">
         <mat-header-cell *matHeaderCellDef>
-            <mat-label [translate]="'label.actions'">Actions</mat-label>
+            <mat-label [translate]="'label.actions'">Műveletek</mat-label>
         </mat-header-cell>
         <mat-cell *matCellDef="let row">
             <button mat-icon-button matTooltip="'teszt" matTooltipPosition="above">
                 <mat-icon color="accent">edit</mat-icon>
             </button>
-            <button mat-icon-button matTooltip="'teszt2'" matTooltipPosition="above">
+            <button mat-icon-button matTooltip="Törlés" matTooltipPosition="above" (click)="onDelete(row)">
                 <mat-icon color="warn">delete</mat-icon>
             </button>
         </mat-cell>
