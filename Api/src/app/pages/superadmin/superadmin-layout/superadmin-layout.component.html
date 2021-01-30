@@ -40,10 +40,13 @@
 
         <ul>
             <li (click)="test()">
-                <mat-icon>home</mat-icon>
+                <mat-icon matTooltip="Kezelőfelület" [matTooltipPosition]="'right'">home</mat-icon>
             </li>
             <li (click)="doDestroy()">
-                <mat-icon>exit_to_app</mat-icon>
+                <div class="row">
+                    <mat-icon matTooltip="Kijelentkezés" [matTooltipPosition]="'right'">exit_to_app</mat-icon>
+                </div>
+
             </li>
         </ul>
 

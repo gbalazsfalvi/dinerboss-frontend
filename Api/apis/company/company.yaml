@@ -1,0 +1,224 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /company/page:
+    post:
+      tags:
+        - company-controller
+      operationId: pageCompanies
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageCompaniesRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageCompaniesResponse"
+  /company/create:
+    post:
+      tags:
+        - company-controller
+      operationId: createCompany
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCompanyRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateCompanyResponse"
+  /company/modify:
+    post:
+      tags:
+        - company-controller
+      operationId: modifyCompany
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyCompanyRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModifyCompanyResponse"
+  /company/getbyname:
+    post:
+      tags:
+        - company-controller
+      operationId: getCompanyByName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetCompanyByNameRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetCompanyByNameResponse"
+  /company/removeowner:
+    post:
+      tags:
+        - company-controller
+      operationId: removeOwner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RemoveOwnerRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RemoveOwnerResponse"
+  /company/delete:
+    post:
+      tags:
+        - company-controller
+      operationId: deleteCompany
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteCompanyRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteCompanyResponse"
+
+components:
+  schemas:
+    PageCompaniesRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageCompaniesSearch'
+    PageCompaniesSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            name:
+              $ref: '../common/common.yaml#/components/schemas/name'
+    PageCompaniesResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/CompanyDTO'
+            totalCount:
+              type: integer
+              format: int64
+    CreateCompanyRequest:
+      type: object
+      properties:
+        company:
+          $ref: '#/components/schemas/CreateCompanyDTO'
+    CreateCompanyResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    DeleteCompanyRequest:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+    DeleteCompanyResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    RemoveOwnerRequest:
+      type: object
+      properties:
+        customerId:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+        companyId:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+    RemoveOwnerResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    ModifyCompanyRequest:
+      type: object
+      properties:
+        company:
+          $ref: '#/components/schemas/CompanyDTO'
+
+    ModifyCompanyResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    GetCompanyByNameRequest:
+      type: object
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+    GetCompanyByNameResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            admin:
+              $ref: '#/components/schemas/CompanyDTO'
+    CreateCompanyDTO:
+      type: object
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        founded:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        address:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        ownerIds:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/orgId'
+    CompanyDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        founded:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        address:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        owners:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'

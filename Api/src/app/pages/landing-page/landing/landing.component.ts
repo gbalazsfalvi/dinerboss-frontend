@@ -1,4 +1,6 @@
+import { Route } from '@angular/compiler/src/core';
 import { AfterViewInit, Component, ElementRef, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { MenuItem } from 'src/app/menu-item';
 import { SuperadminService } from 'src/app/services/domain/league/league.service';
 
@@ -31,7 +33,7 @@ export class LandingComponent implements OnInit, AfterViewInit {
       icon: 'login'
     },
   ];
-  constructor(private elementRef: ElementRef, private app: SuperadminService,) { }
+  constructor(private elementRef: ElementRef, private app: SuperadminService, private router: Router) { }
   ngOnInit(): void {
     this.app.login('a@asdaasd.hu', 'tesztasdasd').subscribe((resp) => {
       console.log(resp);
@@ -40,6 +42,10 @@ export class LandingComponent implements OnInit, AfterViewInit {
   }
   ngAfterViewInit(): void {
     this.elementRef.nativeElement.ownerDocument.body.style.backgroundImage = 'url(\'assets/background.jpg\'';
+  }
+  // tslint:disable-next-line:typedef
+  loginSuperadmin() {
+    this.router.navigate(['loginsuperadmin']);
   }
 
 

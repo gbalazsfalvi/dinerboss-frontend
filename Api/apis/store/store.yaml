@@ -1,0 +1,296 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /store/page:
+    post:
+      tags:
+        - store-controller
+      operationId: pageStores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageStoresRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageStoresResponse"
+  /store/create:
+    post:
+      tags:
+        - store-controller
+      operationId: createStore
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateStoreRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateStoreResponse"
+  /store/modify:
+    post:
+      tags:
+        - store-controller
+      operationId: modifyStore
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyStoreRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModifyStoreResponse"
+
+  /store/getbyid:
+    post:
+      tags:
+        - store-controller
+      operationId: getStoreById
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetStoreByIdRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetStoreByIdResponse"
+  /store/getbycompanyid:
+    post:
+      tags:
+        - store-controller
+      operationId: getByCompanyId
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetStoreByCompIdRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetStoreByCompIdResponse"
+  /store/delete:
+    post:
+      tags:
+        - store-controller
+      operationId: deleteStore
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteStoreRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteStoreResponse"
+  /store/assignusers:
+    post:
+      tags:
+        - store-controller
+      operationId: assignUsers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignUsersToStoreRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssignUsersToStoreResponse"
+  /store/revokeusers:
+    post:
+      tags:
+        - store-controller
+      operationId: revokeUsers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeUsersFromStoreRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevokeUsersFromStoreResponse"
+
+components:
+  schemas:
+    PageStoresRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageStoreSearch'
+    PageStoreSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            name:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            compid:
+              $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteStoreRequest:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+    DeleteStoreResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    AssignUsersToStoreRequest:
+      type: object
+      properties:
+        storeId:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+        userIds:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/orgId'
+    AssignUsersToStoreResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    RevokeUsersFromStoreRequest:
+      type: object
+      properties:
+        storeId:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+        userIds:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/orgId'
+    RevokeUsersFromStoreResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageStoresResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/StoreDTO'
+            totalCount:
+              type: integer
+              format: int64
+    CreateStoreRequest:
+      type: object
+      properties:
+        store:
+          $ref: '#/components/schemas/CreateStoreDTO'
+    CreateStoreResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    ModifyStoreRequest:
+      type: object
+      properties:
+        store:
+          $ref: '#/components/schemas/StoreDTO'
+
+    ModifyStoreResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    GetStoreByIdRequest:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    GetStoreByIdResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            store:
+              $ref: '#/components/schemas/StoreDTO'
+    GetStoreByCompIdRequest:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    GetStoreByCompIdResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            store:
+              type: array
+              minItems: 1
+              items:
+                $ref: '#/components/schemas/StoreDTO'
+    CreateStoreDTO:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        opened:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        location:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        phoneNumber:
+          $ref: '../common/common.yaml#/components/schemas/mobilePhoneNumber'
+        compId:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+        userIds:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/orgId'
+    StoreDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        opened:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        location:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        phoneNumber:
+          $ref: '../common/common.yaml#/components/schemas/mobilePhoneNumber'
+        company:
+          $ref: '../company/company.yaml#/components/schemas/CompanyDTO'

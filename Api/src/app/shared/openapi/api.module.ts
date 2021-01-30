@@ -4,6 +4,9 @@ import { HttpClient } from '@angular/common/http';
 
 
 import { AdminControllerService } from './api/adminController.service';
+import { CompanyControllerService } from './api/companyController.service';
+import { CustomerControllerService } from './api/customerController.service';
+import { StoreControllerService } from './api/storeController.service';
 
 @NgModule({
   imports:      [],

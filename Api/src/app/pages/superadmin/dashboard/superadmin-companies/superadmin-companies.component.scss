@@ -1,0 +1,54 @@
+.mat-column-id {
+    $width: 80px;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+}
+
+.mat-column-select {
+    overflow: initial;
+    width: max-content;
+    max-width: 3rem;
+}
+
+.mat-row {
+    &:hover {
+        background-color: #c59a6b;
+        .mat-cell {
+            color: #cac6c1;
+            span,
+            small {
+                color: #e6ded6;
+            }
+        }
+        * > .mat-icon {
+            color: #020101;
+        }
+    } // .mat-row:hover
+
+    &.selected {
+        background-color: #c59a6b;
+        &:hover {
+            background-color: #bd7e3f;
+        }
+
+        .mat-cell {
+            color: #703e0d;
+            span,
+            small {
+                color: #8f7964;
+            }
+        }
+        .mat-icon {
+            color: #020101;
+        }
+    } // .mat-row.selected
+}
+
+.table-toolbar {
+    // margin: 0px 10px 0 10px;
+    button {
+        margin-right: 5px;
+    }
+}

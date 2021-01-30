@@ -23,7 +23,9 @@
     "@angular/platform-browser-dynamic": "~10.1.2",
     "@angular/router": "~10.1.2",
     "@datorama/akita": "^6.0.0",
+    "akita-filters-plugin": "^4.0.0",
     "bootstrap": "^4.5.3",
+    "moment": "^2.29.1",
     "rxjs": "~6.6.0",
     "tslib": "^2.0.0",
     "zone.js": "~0.10.2"

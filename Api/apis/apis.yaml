@@ -39,3 +39,47 @@ paths:
     $ref: './admin/admin.yaml#/paths/~1admin~1create'
   /admin/getbyemail:
     $ref: './admin/admin.yaml#/paths/~1admin~1getbyemail'
+  #Customer
+  /customer/page:
+    $ref: './customer/customer.yaml#/paths/~1customer~1page'
+  /customer/create:
+    $ref: './customer/customer.yaml#/paths/~1customer~1create'
+  /customer/modify:
+    $ref: './customer/customer.yaml#/paths/~1customer~1modify'
+  /customer/login:
+    $ref: './customer/customer.yaml#/paths/~1customer~1login'
+  /customer/getbyemail:
+    $ref: './customer/customer.yaml#/paths/~1customer~1getbyemail'
+  /customer/delete:
+    $ref: './customer/customer.yaml#/paths/~1customer~1delete'
+  #Company
+  /company/page:
+    $ref: './company/company.yaml#/paths/~1company~1page'
+  /company/create:
+    $ref: './company/company.yaml#/paths/~1company~1create'
+  /company/modify:
+    $ref: './company/company.yaml#/paths/~1company~1modify'
+  /company/getbyname:
+    $ref: './company/company.yaml#/paths/~1company~1getbyname'
+  /company/removeowner:
+    $ref: './company/company.yaml#/paths/~1company~1removeowner'
+  /company/delete:
+    $ref: './company/company.yaml#/paths/~1company~1delete'
+
+  #Store
+  /store/page:
+    $ref: './store/store.yaml#/paths/~1store~1page'
+  /store/create:
+    $ref: './store/store.yaml#/paths/~1store~1create'
+  /store/modify:
+    $ref: './store/store.yaml#/paths/~1store~1modify'
+  /store/getbyid:
+    $ref: './store/store.yaml#/paths/~1store~1getbyid'
+  /store/delete:
+    $ref: './store/store.yaml#/paths/~1store~1delete'
+  /store/getbycompanyid:
+    $ref: './store/store.yaml#/paths/~1store~1getbycompanyid'
+  /store/assignusers:
+    $ref: './store/store.yaml#/paths/~1store~1assignusers'
+  /store/revokeusers:
+    $ref: './store/store.yaml#/paths/~1store~1revokeusers'

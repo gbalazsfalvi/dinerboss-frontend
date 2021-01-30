@@ -267,13 +267,11 @@ components:
         - HOSTED
         - ONPREMISE
         - RESELLER
-    LicenseStatus:
+    CustomerStatus:
       enum:
         - ACTIVE
-        - EXPIRED_WITH_GRACE
         - INACTIVE
-        - EXPIRED
-        - DELETED
+        - BANNED
     AdministratorRole:
       enum:
         - SUPERADMIN
