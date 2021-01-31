@@ -82,4 +82,8 @@ export class SuperadminCompaniesComponent extends BaseList<Company, CompanyState
 
     });
   }
+  onDetails(row: Company) {
+    this.router.navigate(['company', row.id, 'details'], { relativeTo: this.route });
+
+  }
 }

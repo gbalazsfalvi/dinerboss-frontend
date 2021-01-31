@@ -2,6 +2,7 @@ export const regexConstants = {
   nationalChars: '^[\\p{L}0-9]*$',
   alphaNumericChars: '^[A-Za-z0-9]*$',
   smallAlphanumericChars: '^[a-z0-9\s]+$',
+  phoneNumber: '\\+[0-9]{11,30}',
   adminUserName: '^[A-Za-z0-9._\s]+$',
   nationalCharsWithSpace: '^[\\p{L}.\\-0-9 ]*$',
   nullableNationalCharsWithSpace: '^[\\p{L}.\\-0-9 ]*$',

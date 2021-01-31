@@ -76,7 +76,7 @@
             <mat-label [translate]="'label.actions'">Műveletek</mat-label>
         </mat-header-cell>
         <mat-cell *matCellDef="let row">
-            <button mat-icon-button matTooltip="'teszt" matTooltipPosition="above">
+            <button mat-icon-button matTooltip="Szerkesztés" matTooltipPosition="above" (click)="onDetails(row)">
                 <mat-icon color="accent">edit</mat-icon>
             </button>
             <button mat-icon-button matTooltip="Törlés" matTooltipPosition="above" (click)="onDelete(row)">

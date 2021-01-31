@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, DeleteCompanyResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
+import { CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, DeleteCompanyResponse, GetCompanyByNameResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
@@ -34,5 +34,15 @@ export class CompanyService extends BasePageableAkitaService<Company, CompanySta
         return this.controller.deleteCompany({ id }).pipe(
             map((response: DeleteCompanyResponse) => response.rc)
         );
+    }
+    getByName(name: string): Observable<GetCompanyByNameResponse> {
+        return this.controller.getCompanyByName({ name }).pipe(
+            map((response: GetCompanyByNameResponse) => {
+                return response;
+            })
+        );
+    }
+    getById(id: string): Company {
+        return this.query.getEntity(id);
     }
 }

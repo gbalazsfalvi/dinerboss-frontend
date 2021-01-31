@@ -9,11 +9,15 @@ import { SuperadminLayoutComponent } from './superadmin-layout/superadmin-layout
 import { SuperadminCompaniesComponent } from './dashboard/superadmin-companies/superadmin-companies.component';
 import { CommonBaseModule } from 'src/app/common-base/common-base.module';
 import { CreateCompanyComponent } from './dashboard/superadmin-companies/create-company/create-company.component';
+import { SuperadminStoresComponent } from './dashboard/superadmin-stores/superadmin-stores.component';
+import { CreateStoreComponent } from './dashboard/superadmin-stores/create-store/create-store.component';
+import { CompanyDetailsComponent } from './dashboard/superadmin-companies/company-details/company-details.component';
+import { SuperadminCustomersComponent } from './dashboard/superadmin-customers/superadmin-customers.component';
 
 
 
 @NgModule({
-  declarations: [DashboardComponent, SuperadminLayoutComponent, SuperadminCompaniesComponent, CreateCompanyComponent],
+  declarations: [DashboardComponent, SuperadminLayoutComponent, SuperadminCompaniesComponent, CreateCompanyComponent, SuperadminStoresComponent, CreateStoreComponent, CompanyDetailsComponent, SuperadminCustomersComponent],
   imports: [
     CommonModule,
     MaterialModule,
