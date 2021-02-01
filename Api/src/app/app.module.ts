@@ -9,6 +9,7 @@ import { SharedModule } from './shared/shared.module';
 import { LayoutModule } from '@angular/cdk/layout';
 import { CurrentSuperadminService } from './services/auth/current-superadmin.service';
 import { ExampleModule } from './pages/example/example.module';
+import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 @NgModule({
   declarations: [
     AppComponent,

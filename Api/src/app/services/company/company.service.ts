@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, DeleteCompanyResponse, GetCompanyByNameResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
+// tslint:disable-next-line:max-line-length
+import { AssignOwnersResponse, CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, CustomerProfileDTO, DeleteCompanyResponse, GetByCompanyIdResponse, GetCompanyByNameResponse, ModifyCompanyRequest, ModifyCompanyResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
+import { CustomerProfileDO } from '../customer/customer.model';
 import { CompanyControllerWrapperService } from './company-controller-wrapper.service';
 import { Company } from './company.model';
 import { CompanyQuery } from './company.query';
@@ -23,6 +25,7 @@ export class CompanyService extends BasePageableAkitaService<Company, CompanySta
             controller, `${environment.apiBaseUrl}`), loaderService);
         controller.configuration.basePath = `${environment.apiBaseUrl}`;
     }
+
     create(dto: CreateCompanyDTO): Observable<CreateCompanyResponse> {
         return this.controller.createCompany({ company: dto }).pipe(
             map((response: CreateCompanyResponse) => {
@@ -42,7 +45,28 @@ export class CompanyService extends BasePageableAkitaService<Company, CompanySta
             })
         );
     }
+    getCustomersByCompId(compId: number): Observable<GetByCompanyIdResponse> {
+        return this.controller.getCustomersById({ compId }).pipe(
+            map((response: GetByCompanyIdResponse) => {
+                return response;
+            })
+        );
+    }
+    assignOwners(customerIds: number[], companyId: number): Observable<AssignOwnersResponse> {
+        return this.controller.assignOwners({ customerIds, companyId }).pipe(
+            map((response: AssignOwnersResponse) => {
+                return response;
+            })
+        );
+    }
     getById(id: string): Company {
         return this.query.getEntity(id);
+    }
+    modify(dto: ModifyCompanyRequest): Observable<ModifyCompanyResponse> {
+        return this.controller.modifyCompany(dto).pipe(
+            map((response: ModifyCompanyResponse) => {
+                return response;
+            })
+        );
     }
 }

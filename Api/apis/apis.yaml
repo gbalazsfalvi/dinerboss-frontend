@@ -52,6 +52,7 @@ paths:
     $ref: './customer/customer.yaml#/paths/~1customer~1getbyemail'
   /customer/delete:
     $ref: './customer/customer.yaml#/paths/~1customer~1delete'
+
   #Company
   /company/page:
     $ref: './company/company.yaml#/paths/~1company~1page'
@@ -65,6 +66,10 @@ paths:
     $ref: './company/company.yaml#/paths/~1company~1removeowner'
   /company/delete:
     $ref: './company/company.yaml#/paths/~1company~1delete'
+  /company/assignowners:
+    $ref: './company/company.yaml#/paths/~1company~1assignowners'
+  /company/getbycompanyid:
+    $ref: './company/company.yaml#/paths/~1company~1getcustomersbyid'
 
   #Store
   /store/page:
@@ -83,3 +88,5 @@ paths:
     $ref: './store/store.yaml#/paths/~1store~1assignusers'
   /store/revokeusers:
     $ref: './store/store.yaml#/paths/~1store~1revokeusers'
+  /store/getcustomersbyid:
+    $ref: './store/store.yaml#/paths/~1store~1getcustomersbyid'

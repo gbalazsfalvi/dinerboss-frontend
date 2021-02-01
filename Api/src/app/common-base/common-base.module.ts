@@ -10,6 +10,7 @@ import { CtPageContentDirective } from './base-page/page-content.directive';
 import { CtPageHeaderDirective } from './base-page/page-header.directive';
 import { CtPageFooterDirective } from './base-page/page-footer.directive';
 import { ConfirmDeleteComponent } from './confirm-delete/confirm-delete.component';
+import { BasePicklistComponent } from './base-picklist/base-picklist.component';
 
 
 
@@ -18,7 +19,8 @@ import { ConfirmDeleteComponent } from './confirm-delete/confirm-delete.componen
     CtPageHeaderDirective,
     CtPageContentDirective,
     CtPageFooterDirective,
-    ConfirmDeleteComponent],
+    ConfirmDeleteComponent,
+    BasePicklistComponent],
   imports: [
     CommonModule,
     MaterialModule,
@@ -26,6 +28,7 @@ import { ConfirmDeleteComponent } from './confirm-delete/confirm-delete.componen
     FormsModule, RouterModule
   ], exports: [BasePageComponent, CtPageHeaderDirective,
     CtPageContentDirective,
-    CtPageFooterDirective]
+    CtPageFooterDirective,
+    BasePicklistComponent]
 })
 export class CommonBaseModule { }

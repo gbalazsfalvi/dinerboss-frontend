@@ -12,7 +12,8 @@ import { CompanyState } from 'src/app/services/company/company.store';
 import { Store } from 'src/app/services/store/store.model';
 import { StoreService } from 'src/app/services/store/store.service';
 import { StoreState } from 'src/app/services/store/store.store';
-import { PageCompaniesSearch, PageStoreSearch } from 'src/app/shared/openapi';
+import { AssignUsersToStoreRequest, PageCompaniesSearch, PageStoreSearch } from 'src/app/shared/openapi';
+import { AssignAccountsComponent } from './assign-accounts/assign-accounts.component';
 
 @Component({
   selector: 'app-superadmin-stores',
@@ -21,6 +22,7 @@ import { PageCompaniesSearch, PageStoreSearch } from 'src/app/shared/openapi';
 })
 export class SuperadminStoresComponent extends BaseList<Store, StoreState, PageStoreSearch> {
   searchValueForm: FormControl = new FormControl();
+  id: string;
   constructor(
     private service: StoreService,
     private router: Router,
@@ -48,18 +50,17 @@ export class SuperadminStoresComponent extends BaseList<Store, StoreState, PageS
     this.loadDataSource();
   }
   searchParams(): PageStoreSearch {
-    const id = this.route.snapshot.paramMap.get('id');
-    console.log(id);
+    this.id = this.route.snapshot.paramMap.get('id');
 
-    if (id) {
+    if (this.id) {
       if (this.searchValueForm.value) {
         return {
-          compid: Number(id),
+          compid: Number(this.id),
           value: this.searchValueForm.value
         };
       }
       return {
-        compid: Number(id),
+        compid: Number(this.id),
       };
     }
     if (this.searchValueForm.value) {
@@ -96,5 +97,18 @@ export class SuperadminStoresComponent extends BaseList<Store, StoreState, PageS
       this.notify.error('Törlés sikertelen');
 
     });
+  }
+  onEdit(row) {
+    this.router.navigate(['modify-store', row.id], { relativeTo: this.route });
+
+  }
+  showCustomers(store: Store) {
+    const dialogRef = this.dialog.open(AssignAccountsComponent, {
+      width: '60%',
+      disableClose: true,
+      data: store
+    });
+
+
   }
 }

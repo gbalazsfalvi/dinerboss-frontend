@@ -107,7 +107,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DeleteCustomerResponse"
-
 components:
   schemas:
     PageCustomersRequest:
@@ -187,6 +186,7 @@ components:
           properties:
             admin:
               $ref: '#/components/schemas/CustomerProfileDTO'
+
     LoginCustomerResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'

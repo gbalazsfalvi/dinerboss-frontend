@@ -23,6 +23,8 @@ import { CreateStoreRequest } from '../model/models';
 import { CreateStoreResponse } from '../model/models';
 import { DeleteStoreRequest } from '../model/models';
 import { DeleteStoreResponse } from '../model/models';
+import { GetByStoreIdRequest } from '../model/models';
+import { GetByStoreIdResponse } from '../model/models';
 import { GetStoreByCompIdRequest } from '../model/models';
 import { GetStoreByCompIdResponse } from '../model/models';
 import { GetStoreByIdRequest } from '../model/models';
@@ -294,6 +296,57 @@ export class StoreControllerService {
 
         return this.httpClient.post<GetStoreByCompIdResponse>(`${this.configuration.basePath}/store/getbycompanyid`,
             getStoreByCompIdRequest,
+            {
+                responseType: <any>responseType,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * @param getByStoreIdRequest 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getCustomersById(getByStoreIdRequest?: GetByStoreIdRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<GetByStoreIdResponse>;
+    public getCustomersById(getByStoreIdRequest?: GetByStoreIdRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpResponse<GetByStoreIdResponse>>;
+    public getCustomersById(getByStoreIdRequest?: GetByStoreIdRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpEvent<GetByStoreIdResponse>>;
+    public getCustomersById(getByStoreIdRequest?: GetByStoreIdRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json'}): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        let httpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (httpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            httpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType: 'text' | 'json' = 'json';
+        if(httpHeaderAcceptSelected && httpHeaderAcceptSelected.startsWith('text')) {
+            responseType = 'text';
+        }
+
+        return this.httpClient.post<GetByStoreIdResponse>(`${this.configuration.basePath}/store/getcustomersbyid`,
+            getByStoreIdRequest,
             {
                 responseType: <any>responseType,
                 withCredentials: this.configuration.withCredentials,

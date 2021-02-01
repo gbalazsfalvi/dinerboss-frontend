@@ -142,7 +142,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/RevokeUsersFromStoreResponse"
-
+  /store/getcustomersbyid:
+    post:
+      tags:
+        - store-controller
+      operationId: getCustomersById
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetByStoreIdRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetByStoreIdResponse"
 components:
   schemas:
     PageStoresRequest:
@@ -185,6 +201,21 @@ components:
     AssignUsersToStoreResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    GetByStoreIdRequest:
+      type: object
+      properties:
+        storeId:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+    GetByStoreIdResponse:
+        allOf:
+          - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+          - type: object
+            properties:
+              customers:
+                type: array
+                minItems: 1
+                items:
+                  $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
     RevokeUsersFromStoreRequest:
       type: object
       properties:

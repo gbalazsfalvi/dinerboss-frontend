@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { CreateStoreDTO, CreateStoreResponse, DeleteStoreResponse, PageStoreSearch, StoreControllerService } from 'src/app/shared/openapi';
+import { AssignUsersToStoreRequest, AssignUsersToStoreResponse, CreateStoreDTO, CreateStoreResponse, DeleteStoreResponse, GetByStoreIdRequest, GetByStoreIdResponse, ModifyStoreResponse, PageStoreSearch, StoreControllerService, StoreDTO } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
@@ -34,6 +34,30 @@ export class StoreService extends BasePageableAkitaService<Store, StoreState, Pa
     delete(id: number): Observable<number> {
         return this.controller.deleteStore({ id }).pipe(
             map((response: DeleteStoreResponse) => response.rc)
+        );
+    }
+    getById(id: string): Store {
+        return this.query.getEntity(id);
+    }
+    modify(dto: StoreDTO): Observable<ModifyStoreResponse> {
+        return this.controller.modifyStore({ store: dto }).pipe(
+            map((response: ModifyStoreResponse) => {
+                return response;
+            })
+        );
+    }
+    assignUsers(dto: AssignUsersToStoreRequest): Observable<AssignUsersToStoreResponse> {
+        return this.controller.assignUsers(dto).pipe(
+            map((response: AssignUsersToStoreResponse) => {
+                return response;
+            })
+        );
+    }
+    getCustomersByStoreId(dto: GetByStoreIdRequest): Observable<GetByStoreIdResponse> {
+        return this.controller.getCustomersById(dto).pipe(
+            map((response: GetByStoreIdResponse) => {
+                return response;
+            })
         );
     }
 }

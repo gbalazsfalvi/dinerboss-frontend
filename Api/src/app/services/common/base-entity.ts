@@ -6,6 +6,7 @@ export interface Identifiable<S> {
 
 export interface Nameable {
   name?: string;
+  email?: string;
 }
 
 export enum UiLanguage {

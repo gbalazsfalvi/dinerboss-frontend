@@ -13,11 +13,13 @@ import { SuperadminStoresComponent } from './dashboard/superadmin-stores/superad
 import { CreateStoreComponent } from './dashboard/superadmin-stores/create-store/create-store.component';
 import { CompanyDetailsComponent } from './dashboard/superadmin-companies/company-details/company-details.component';
 import { SuperadminCustomersComponent } from './dashboard/superadmin-customers/superadmin-customers.component';
+import { ModifyStoreComponent } from './dashboard/superadmin-stores/modify-store/modify-store.component';
+import { AssignAccountsComponent } from './dashboard/superadmin-stores/assign-accounts/assign-accounts.component';
 
 
 
 @NgModule({
-  declarations: [DashboardComponent, SuperadminLayoutComponent, SuperadminCompaniesComponent, CreateCompanyComponent, SuperadminStoresComponent, CreateStoreComponent, CompanyDetailsComponent, SuperadminCustomersComponent],
+  declarations: [DashboardComponent, SuperadminLayoutComponent, SuperadminCompaniesComponent, CreateCompanyComponent, SuperadminStoresComponent, CreateStoreComponent, CompanyDetailsComponent, SuperadminCustomersComponent, ModifyStoreComponent, AssignAccountsComponent],
   imports: [
     CommonModule,
     MaterialModule,

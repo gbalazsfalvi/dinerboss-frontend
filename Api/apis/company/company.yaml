@@ -90,6 +90,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/RemoveOwnerResponse"
+  /company/assignowners:
+    post:
+      tags:
+        - company-controller
+      operationId: assignOwners
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignOwnersRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssignOwnersResponse"
   /company/delete:
     post:
       tags:
@@ -107,6 +124,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DeleteCompanyResponse"
+  /company/getcustomersbyid:
+    post:
+      tags:
+        - company-controller
+      operationId: getCustomersById
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetByCompanyIdRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetByCompanyIdResponse"
+
 
 components:
   schemas:
@@ -170,6 +205,35 @@ components:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
         - type: object
+    AssignOwnersRequest:
+      type: object
+      properties:
+        customerIds:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/orgId'
+        companyId:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+    AssignOwnersResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    GetByCompanyIdRequest:
+      type: object
+      properties:
+        compId:
+          $ref: '../common/common.yaml#/components/schemas/orgId'
+    GetByCompanyIdResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            customers:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
     ModifyCompanyRequest:
       type: object
       properties:
