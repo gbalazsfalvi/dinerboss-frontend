@@ -35,10 +35,7 @@ export class LandingComponent implements OnInit, AfterViewInit {
   ];
   constructor(private elementRef: ElementRef, private app: SuperadminService, private router: Router) { }
   ngOnInit(): void {
-    this.app.login('a@asdaasd.hu', 'tesztasdasd').subscribe((resp) => {
-      console.log(resp);
 
-    });
   }
   ngAfterViewInit(): void {
     this.elementRef.nativeElement.ownerDocument.body.style.backgroundImage = 'url(\'assets/background.jpg\'';
@@ -47,6 +44,9 @@ export class LandingComponent implements OnInit, AfterViewInit {
   loginSuperadmin() {
     this.router.navigate(['loginsuperadmin']);
   }
+  loginAdmin() {
+    this.router.navigate(['loginuser']);
 
+  }
 
 }

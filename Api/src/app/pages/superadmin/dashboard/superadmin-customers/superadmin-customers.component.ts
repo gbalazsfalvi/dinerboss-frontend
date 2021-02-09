@@ -61,5 +61,10 @@ export class SuperadminCustomersComponent extends BaseList<CustomerProfileDO, Cu
     return {
     };
   }
-
+  onCreate() {
+    this.router.navigate(['create-customer'], { relativeTo: this.route });
+  }
+  onEdit(row: CustomerProfileDO) {
+    this.router.navigate(['edit-customer', row.id], { relativeTo: this.route });
+  }
 }

@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { AdminLayoutComponent } from './pages/admin/admin-layout/admin-layout.component';
 import { SuperadminGuard } from './pages/example/superadmin.guard';
 import { SuperadminLayoutComponent } from './pages/superadmin/superadmin-layout/superadmin-layout.component';
 
@@ -12,15 +13,33 @@ const routes: Routes = [
     path: 'loginsuperadmin', loadChildren: () => import('./pages/superadmin-login/superadmin-login.module').then(m => m.SuperadminLoginModule),
   },
   {
-    path: 'superadmin', component: SuperadminLayoutComponent, canActivate: [SuperadminGuard], children: [
+    // tslint:disable-next-line:max-line-length
+    path: 'loginuser', loadChildren: () => import('./pages/user-login/user-login.module').then(m => m.UserLoginModule),
+  },
+  {
+    path: 'superadmin', component: SuperadminLayoutComponent, children: [
       {
         // tslint:disable-next-line:max-line-length
-        path: '', loadChildren: () => import('./pages/superadmin/superadmin.module').then(m => m.SuperadminModule),
+        path: '', loadChildren: () => import('./pages/superadmin/superadmin.module').then(m => m.SuperadminModule), canActivate: [SuperadminGuard]
 
+
+      }
+
+    ]
+  },
+  {
+    path: 'admin', component: AdminLayoutComponent, children: [
+      {
+        // tslint:disable-next-line:max-line-length
+        path: '', loadChildren: () => import('./pages/admin/admin.module').then(m => m.AdminModule)
+
+      },
+      {
+        // tslint:disable-next-line:max-line-length
+        path: 'stores', loadChildren: () => import('./pages/stores/stores.module').then(m => m.StoresModule)
       }
     ]
   },
-  { path: '**', redirectTo: '/' }
 ];
 
 @NgModule({

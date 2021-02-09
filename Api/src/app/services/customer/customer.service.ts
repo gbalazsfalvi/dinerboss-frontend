@@ -1,10 +1,13 @@
 import { Injectable } from '@angular/core';
-import { PageCustomersSearch, CustomerControllerService } from 'src/app/shared/openapi';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+// tslint:disable-next-line:max-line-length
+import { PageCustomersSearch, CustomerControllerService, CreateCustomerDTO, CreateCustomerResponse, ModifyCustomerResponse, ModifyCustomerRequest, CustomerProfileDTO, LoginCustomerRequest, LoginCustomerResponse, PageCustomersResponse } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
 import { CustomerControllerWrapperService } from './customer-controller-wrapper.service';
-import { CustomerProfileDO } from './customer.model';
+import { CustomerProfileDO, toCustomer } from './customer.model';
 import { CustomerQuery } from './customer.query';
 import { CustomerState, CustomerStore } from './customer.store';
 
@@ -22,4 +25,51 @@ export class CustomerService extends BasePageableAkitaService<CustomerProfileDO,
         controller.configuration.basePath = `${environment.apiBaseUrl}`;
     }
 
+    create(dto: CreateCustomerDTO): Observable<CreateCustomerResponse> {
+        return this.controller.createCustomer({ customer: dto }).pipe(
+            map((response: CreateCustomerResponse) => {
+                return response;
+            })
+        );
+    }
+    modify(dto: CustomerProfileDTO): Observable<ModifyCustomerResponse> {
+        return this.controller.modifyCustomer({ customer: dto }).pipe(
+            map((response: ModifyCustomerResponse) => {
+                return response;
+            })
+        );
+    }
+    login(dto: LoginCustomerRequest): Observable<LoginCustomerResponse> {
+        return this.controller.loginCustomer(dto).pipe(
+            map((response: LoginCustomerResponse) => {
+                return response;
+            })
+        );
+    }
+    getById(id: string): CustomerProfileDO {
+        return this.query.getEntity(id);
+    }
+    refreshAll(): Observable<void> {
+        return this.controller.pageCustomers({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+            }
+        }).pipe(
+            map((response: PageCustomersResponse) => {
+                for (const dto of response.data) {
+                    const existEntity = this.query.getEntity(dto.id);
+                    if (existEntity) {
+                        this.store.update(existEntity.id, toCustomer(dto));
+                    } else {
+                        this.store.add(toCustomer(dto));
+                    }
+                }
+            })
+        );
+    }
 }

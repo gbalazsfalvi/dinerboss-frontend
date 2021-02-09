@@ -44,6 +44,7 @@ export class SuperadminStoresComponent extends BaseList<Store, StoreState, PageS
     this.searchControlInit(this.searchValueForm);
   }
   initDataSource(): void {
+
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;

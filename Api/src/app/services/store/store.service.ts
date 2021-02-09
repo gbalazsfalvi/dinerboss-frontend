@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AssignUsersToStoreRequest, AssignUsersToStoreResponse, CreateStoreDTO, CreateStoreResponse, DeleteStoreResponse, GetByStoreIdRequest, GetByStoreIdResponse, ModifyStoreResponse, PageStoreSearch, StoreControllerService, StoreDTO } from 'src/app/shared/openapi';
+// tslint:disable-next-line:max-line-length
+import { AssignUsersToStoreRequest, AssignUsersToStoreResponse, CreateStoreDTO, CreateStoreResponse, DeleteStoreResponse, GetByStoreIdRequest, GetByStoreIdResponse, ModifyStoreResponse, PageCustomersSearch, PageStoreSearch, PageStoresResponse, StoreControllerService, StoreDTO } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
 import { StoreControllerWrapperService } from './store-controller-wrapper.service';
-import { Store } from './store.model';
+import { Store, toStore } from './store.model';
 import { StoreQuery } from './store.query';
 import { StoreState, StoreStore } from './store.store';
 
@@ -57,6 +58,29 @@ export class StoreService extends BasePageableAkitaService<Store, StoreState, Pa
         return this.controller.getCustomersById(dto).pipe(
             map((response: GetByStoreIdResponse) => {
                 return response;
+            })
+        );
+    }
+    refreshAll(): Observable<void> {
+        return this.controller.pageStores({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+            }
+        }).pipe(
+            map((response: PageStoresResponse) => {
+                for (const dto of response.data) {
+                    const existEntity = this.query.getEntity(dto.id);
+                    if (existEntity) {
+                        this.store.update(existEntity.id, toStore(dto));
+                    } else {
+                        this.store.add(toStore(dto));
+                    }
+                }
             })
         );
     }

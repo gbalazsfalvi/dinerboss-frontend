@@ -16,5 +16,6 @@ import { PageValueSearch } from './pageValueSearch';
 export interface PageCompaniesSearch { 
     value?: string;
     name?: string;
+    compIds?: Array<number>;
 }
 

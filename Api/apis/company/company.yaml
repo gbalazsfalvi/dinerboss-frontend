@@ -162,6 +162,11 @@ components:
           properties:
             name:
               $ref: '../common/common.yaml#/components/schemas/name'
+            compIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/orgId'
     PageCompaniesResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'

@@ -27,6 +27,11 @@ export class AssignAccountsComponent implements OnInit {
 
   ngOnInit(): void {
     this.availableCustomerList = this.customerService.getAll();
+    this.customerService.refreshAll().subscribe(() => {
+      this.availableCustomerList = this.customerService.getAll();
+
+    });
+
     this.service.getCustomersByStoreId({ storeId: this.data.id }).subscribe((resp) => {
       this.selectedCustomerList = toCustomers(resp.customers);
     });

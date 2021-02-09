@@ -1,5 +1,6 @@
 import { MediaMatcher } from '@angular/cdk/layout';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CurrentSuperadminService } from 'src/app/services/auth/current-superadmin.service';
 
 @Component({
@@ -13,7 +14,9 @@ export class SuperadminLayoutComponent implements OnInit {
   // tslint:disable-next-line:variable-name
   private _mobileQueryListener: () => void;
 
-  constructor(changeDetectorRef: ChangeDetectorRef, media: MediaMatcher, private service: CurrentSuperadminService) {
+  constructor(
+    changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,
+    private service: CurrentSuperadminService, private router: Router) {
     this.mobileQuery = media.matchMedia('(max-width: 600px)');
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);
@@ -27,7 +30,7 @@ export class SuperadminLayoutComponent implements OnInit {
 
   }
   doDestroy(): void {
-
+    this.router.navigate(['/']);
     this.service.destroyAll();
   }
   // tslint:disable-next-line:use-lifecycle-interface

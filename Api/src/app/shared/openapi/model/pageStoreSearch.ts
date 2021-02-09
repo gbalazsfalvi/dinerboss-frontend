@@ -17,5 +17,6 @@ export interface PageStoreSearch {
     value?: string;
     name?: string;
     compid?: number;
+    compIds?: Array<number>;
 }
 

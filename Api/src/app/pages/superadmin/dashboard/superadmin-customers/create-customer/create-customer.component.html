@@ -1,0 +1,104 @@
+<mat-toolbar color="primary" class="mat-elevation-z8">
+    <div class="text-left fleft">
+        <button mat-icon-button (click)="navigateToParent()">
+            <mat-icon color="accent">arrow_back_ios</mat-icon>
+        </button>
+    </div>
+    <h1 style="color: white;">
+        Új ügyfél létrehozása
+    </h1>
+</mat-toolbar>
+<mat-vertical-stepper [linear]="true" #stepper class="create-container">
+    <mat-step [stepControl]="customerForm">
+        <form [formGroup]="customerForm" class="create-container">
+            <ng-template matStepLabel>
+                <mat-label>
+                    Felhasználói adatok
+                </mat-label>
+            </ng-template>
+            <div class="input-container">
+                <mat-form-field floatLabel="auto" class="input-element">
+                    <mat-label>Titulus
+                    </mat-label>
+                    <input matInput name="title" formControlName="title" placeholder="Titulus">
+                    <mat-error *ngIf="customerForm.controls.title.invalid">
+                        A mező kitöltése kötelező.
+                    </mat-error>
+
+                </mat-form-field>
+                <div class="col-lg-12"></div>
+                <mat-form-field floatLabel="auto" class="input-element">
+                    <mat-label>Vezetéknév
+                    </mat-label>
+                    <input matInput name="firstName" formControlName="firstName" placeholder="Keresztnév">
+                    <mat-error *ngIf="customerForm.controls.firstName.invalid ">
+                        A mező kitöltése kötelező.
+                    </mat-error>
+                </mat-form-field>
+                <div class="col-lg-12"></div>
+                <mat-form-field floatLabel="auto" class="input-element">
+                    <mat-label>Keresztnév
+                    </mat-label>
+                    <input matInput name="lastName" formControlName="lastName" placeholder="Keresztnév">
+                    <mat-error *ngIf="customerForm.controls.lastName.invalid ">
+                        A mező kitöltése kötelező.
+                    </mat-error>
+                </mat-form-field>
+                <div class="col-lg-12"></div>
+                <mat-form-field floatLabel="auto" class="input-element">
+                    <mat-label>Telefonszám
+                    </mat-label>
+                    <input matInput name="phoneNumber" formControlName="phoneNumber" placeholder="Telefonszám">
+                    <mat-error *ngIf="customerForm.controls.phoneNumber.invalid ">
+                        A mező kitöltése kötelező.
+                    </mat-error>
+                </mat-form-field>
+                <div class="col-lg-12"></div>
+
+                <button mat-button matStepperNext mat-raised-button color="accent" [disabled]="customerForm.invalid">
+                    <mat-label>Következő</mat-label>
+                </button>
+            </div>
+        </form>
+    </mat-step>
+    <mat-step [stepControl]="loginForm">
+        <form [formGroup]="loginForm" class="create-container">
+            <ng-template matStepLabel>
+                <mat-label>
+                    Bejelentkezési adatok
+                </mat-label>
+            </ng-template>
+            <div class="input-container">
+
+                <div class="col-lg-12"></div>
+                <mat-form-field floatLabel="auto" class="input-element">
+                    <mat-label>E-mail cím
+                    </mat-label>
+                    <input matInput name="email" formControlName="email" placeholder="E-mail">
+                    <mat-error *ngIf="loginForm.controls.email.hasError('required') ">
+                        A mező kitöltése kötelező.
+                    </mat-error>
+                    <mat-error
+                        *ngIf="loginForm.controls.email.hasError('pattern') && !loginForm.controls.email.hasError('required') ">
+                        Kérjük valós e-mail címet használjon. </mat-error>
+                </mat-form-field>
+                <div class="col-lg-12"></div>
+                <mat-form-field floatLabel="auto" class="input-element">
+                    <mat-label>Jelszó
+                    </mat-label>
+                    <input matInput name="password" type="password" formControlName="password" placeholder="Jelszó">
+                    <mat-error *ngIf="loginForm.controls.password.invalid ">
+                        A mező kitöltése kötelező.
+                    </mat-error>
+                </mat-form-field>
+
+                <div class="stepper-buttons-content">
+                    <button mat-raised-button [disabled]="customerForm.invalid || loginForm.invalid" (click)="onSave()">
+                        <mat-label>Mentés</mat-label>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </mat-step>
+
+</mat-vertical-stepper>

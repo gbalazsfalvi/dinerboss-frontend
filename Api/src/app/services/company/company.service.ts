@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 // tslint:disable-next-line:max-line-length
-import { AssignOwnersResponse, CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, CustomerProfileDTO, DeleteCompanyResponse, GetByCompanyIdResponse, GetCompanyByNameResponse, ModifyCompanyRequest, ModifyCompanyResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
+import { AssignOwnersResponse, CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, CustomerProfileDTO, DeleteCompanyResponse, GetByCompanyIdResponse, GetCompanyByNameResponse, ModifyCompanyRequest, ModifyCompanyResponse, PageCompaniesResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
 import { CustomerProfileDO } from '../customer/customer.model';
 import { CompanyControllerWrapperService } from './company-controller-wrapper.service';
-import { Company } from './company.model';
+import { Company, toCompany } from './company.model';
 import { CompanyQuery } from './company.query';
 import { CompanyState, CompanyStore } from './company.store';
 
@@ -66,6 +66,30 @@ export class CompanyService extends BasePageableAkitaService<Company, CompanySta
         return this.controller.modifyCompany(dto).pipe(
             map((response: ModifyCompanyResponse) => {
                 return response;
+            })
+        );
+    }
+    refreshByCompIds(compIds: number[]): Observable<void> {
+        return this.controller.pageCompanies({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+                compIds
+            }
+        }).pipe(
+            map((response: PageCompaniesResponse) => {
+                for (const dto of response.data) {
+                    const existEntity = this.query.getEntity(dto.id);
+                    if (existEntity) {
+                        this.store.update(existEntity.id, toCompany(dto));
+                    } else {
+                        this.store.add(toCompany(dto));
+                    }
+                }
             })
         );
     }

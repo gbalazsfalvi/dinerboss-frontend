@@ -250,3 +250,8 @@ components:
           minItems: 1
           items:
             $ref: '../company/company.yaml#/components/schemas/CompanyDTO'
+        stores:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../store/store.yaml#/components/schemas/StoreDTO'

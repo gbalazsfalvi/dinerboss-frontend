@@ -10,6 +10,7 @@ import { LayoutModule } from '@angular/cdk/layout';
 import { CurrentSuperadminService } from './services/auth/current-superadmin.service';
 import { ExampleModule } from './pages/example/example.module';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import { CurrentUserService } from './services/auth/current-user.service';
 @NgModule({
   declarations: [
     AppComponent,
@@ -22,7 +23,7 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
     BrowserAnimationsModule,
     LayoutModule,
   ],
-  providers: [CurrentSuperadminService],
+  providers: [CurrentSuperadminService, CurrentUserService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

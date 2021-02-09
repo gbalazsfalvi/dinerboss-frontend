@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import { CompanyDTO } from './companyDTO';
+import { StoreDTO } from './storeDTO';
 
 
 export interface CustomerProfileDTO { 
@@ -21,5 +22,6 @@ export interface CustomerProfileDTO {
     phoneNumber?: string;
     email?: string;
     companies?: Array<CompanyDTO>;
+    stores?: Array<StoreDTO>;
 }
 

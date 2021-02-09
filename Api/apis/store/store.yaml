@@ -180,6 +180,11 @@ components:
               $ref: '../common/common.yaml#/components/schemas/name'
             compid:
               $ref: '../common/common.yaml#/components/schemas/id'
+            compIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
     DeleteStoreRequest:
       type: object
       properties:

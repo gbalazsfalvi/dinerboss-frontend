@@ -13,5 +13,6 @@
 
 export interface PageCompaniesSearchAllOf { 
     name?: string;
+    compIds?: Array<number>;
 }
 

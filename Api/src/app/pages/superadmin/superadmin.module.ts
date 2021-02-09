@@ -15,11 +15,14 @@ import { CompanyDetailsComponent } from './dashboard/superadmin-companies/compan
 import { SuperadminCustomersComponent } from './dashboard/superadmin-customers/superadmin-customers.component';
 import { ModifyStoreComponent } from './dashboard/superadmin-stores/modify-store/modify-store.component';
 import { AssignAccountsComponent } from './dashboard/superadmin-stores/assign-accounts/assign-accounts.component';
+import { CreateCustomerComponent } from './dashboard/superadmin-customers/create-customer/create-customer.component';
+import { EditCustomerComponent } from './dashboard/superadmin-customers/edit-customer/edit-customer.component';
 
 
 
 @NgModule({
-  declarations: [DashboardComponent, SuperadminLayoutComponent, SuperadminCompaniesComponent, CreateCompanyComponent, SuperadminStoresComponent, CreateStoreComponent, CompanyDetailsComponent, SuperadminCustomersComponent, ModifyStoreComponent, AssignAccountsComponent],
+  // tslint:disable-next-line:max-line-length
+  declarations: [DashboardComponent, SuperadminLayoutComponent, SuperadminCompaniesComponent, CreateCompanyComponent, SuperadminStoresComponent, CreateStoreComponent, CompanyDetailsComponent, SuperadminCustomersComponent, ModifyStoreComponent, AssignAccountsComponent, CreateCustomerComponent, EditCustomerComponent],
   imports: [
     CommonModule,
     MaterialModule,
@@ -28,6 +31,7 @@ import { AssignAccountsComponent } from './dashboard/superadmin-stores/assign-ac
     FlexLayoutModule,
     SuperadminRoutingModule,
     CommonBaseModule
-  ]
+  ],
+  exports: [SuperadminStoresComponent]
 })
 export class SuperadminModule { }
