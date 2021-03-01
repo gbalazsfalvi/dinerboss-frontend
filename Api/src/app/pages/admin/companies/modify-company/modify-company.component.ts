@@ -36,7 +36,15 @@ export class ModifyCompanyComponent implements OnInit {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
+    console.log(id);
+
     this.company = this.service.getById(id);
+    if (this.company === undefined) {
+      this.service.refreshByCompIds([Number(id)]).subscribe(() => {
+        this.company = this.service.getById(id);
+
+      });
+    }
     this.companyForm.get('name').setValue(this.company.name);
     this.companyForm.get('name').disable();
     this.companyForm.get('founded').setValue(this.company.founded);

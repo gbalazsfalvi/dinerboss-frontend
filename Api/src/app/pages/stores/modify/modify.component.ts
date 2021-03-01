@@ -38,14 +38,26 @@ export class ModifyComponent implements OnInit {
     const id = this.route.snapshot.paramMap.get('id');
     this.store = this.service.getById(id);
     const ids = this.currentUserService.getCompanies().map(p => p.id);
+    if (this.store === undefined) {
+      this.service.refreshByCompIds(ids).subscribe(() => {
+        this.store = this.service.getById(id);
+        this.storeForm.get('name').setValue(this.store.name);
+        this.storeForm.get('opened').setValue(this.store.opened);
+        this.storeForm.get('location').setValue(this.store.location);
+        this.storeForm.get('phoneNumber').setValue(this.store.phoneNumber);
+        this.storeForm.get('company').setValue(this.store.company);
+      });
+    } else {
+      this.storeForm.get('name').setValue(this.store.name);
+      this.storeForm.get('opened').setValue(this.store.opened);
+      this.storeForm.get('location').setValue(this.store.location);
+      this.storeForm.get('phoneNumber').setValue(this.store.phoneNumber);
+      this.storeForm.get('company').setValue(this.store.company);
+    }
     this.companyService.refreshByCompIds(ids).subscribe(() => {
       this.companies = this.companyService.getAll();
     });
-    this.storeForm.get('name').setValue(this.store.name);
-    this.storeForm.get('opened').setValue(this.store.opened);
-    this.storeForm.get('location').setValue(this.store.location);
-    this.storeForm.get('phoneNumber').setValue(this.store.phoneNumber);
-    this.storeForm.get('company').setValue(this.store.company);
+
 
   }
   displayName(data): string {

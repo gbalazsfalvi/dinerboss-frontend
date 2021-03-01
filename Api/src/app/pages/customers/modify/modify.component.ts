@@ -32,14 +32,25 @@ export class ModifyComponent implements OnInit {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     this.customer = this.service.getById(id);
-    console.log(this.customer);
-    this.customer.title ? this.customerForm.get('title').setValue(this.customer.title) : this.customerForm.get('title').setValue(undefined);
+    if (this.customer === undefined) {
+      this.service.refreshAll().subscribe(() => {
+        this.customer = this.service.getById(id);
+        // tslint:disable-next-line:max-line-length
+        this.setValues();
+      });
+    } else {
+      // tslint:disable-next-line:max-line-length
+      this.customer.title ? this.customerForm.get('title').setValue(this.customer.title) : this.customerForm.get('title').setValue(undefined);
+      this.setValues();
+    }
+
+  }
+  setValues() {
     this.customerForm.get('title').setValue(this.customer.title);
     this.customerForm.get('firstName').setValue(this.customer.firstName);
     this.customerForm.get('lastName').setValue(this.customer.lastName);
     this.customerForm.get('phoneNumber').setValue(this.customer.phoneNumber);
     this.customerForm.get('email').setValue(this.customer.email);
-
   }
   navigateToParent(): void {
     this.router.navigate(['../../'], { relativeTo: this.route });
