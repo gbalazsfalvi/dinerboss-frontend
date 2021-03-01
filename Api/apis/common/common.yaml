@@ -122,6 +122,10 @@ components:
       type: integer
       format: int64
       maximum: 999999
+    simpleNumber:
+      type: integer
+      format: int64
+      maximum: 999999
     graceTime:
       type: integer
       format: int64
@@ -404,7 +408,7 @@ components:
       type: boolean
     pendingOnly:
       type: boolean
-    setVisibility:
+    in:
       type: boolean
     rc:
       type: integer

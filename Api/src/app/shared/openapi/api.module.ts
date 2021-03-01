@@ -4,8 +4,11 @@ import { HttpClient } from '@angular/common/http';
 
 
 import { AdminControllerService } from './api/adminController.service';
+import { CheckoutControllerService } from './api/checkoutController.service';
+import { CommodityControllerService } from './api/commodityController.service';
 import { CompanyControllerService } from './api/companyController.service';
 import { CustomerControllerService } from './api/customerController.service';
+import { StorageControllerService } from './api/storageController.service';
 import { StoreControllerService } from './api/storeController.service';
 
 @NgModule({

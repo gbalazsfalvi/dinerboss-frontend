@@ -1,0 +1,229 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /commodity/create:
+    post:
+      tags:
+        - commodity-controller
+      operationId: createCommodity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommodityRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateCommodityResponse"
+  /commodity/create-tool:
+    post:
+      tags:
+        - commodity-controller
+      operationId: createTool
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommodityRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateCommodityResponse"
+  /commodity/delete-tool:
+    post:
+      tags:
+        - commodity-controller
+      operationId: deleteTool
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteCommodityRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteCommodityResponse"
+  /commodity/page-tool:
+    post:
+      tags:
+        - commodity-controller
+      operationId: pageTools
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageCommodityRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageCommodityResponse"
+  /commodity/modify:
+    post:
+      tags:
+        - commodity-controller
+      operationId: modifyCommodity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyCommodityRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModifyCommodityResponse"
+  /commodity/page:
+    post:
+      tags:
+        - commodity-controller
+      operationId: pageCommodity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageCommodityRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageCommodityResponse"
+  /commodity/delete:
+    post:
+      tags:
+        - commodity-controller
+      operationId: deleteCommodity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteCommodityRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteCommodityResponse"
+
+
+
+components:
+  schemas:
+    PageCommodityRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageCommoditySearch'
+
+    PageCommoditySearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            name:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            compIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+    PageCommodityResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/CommodityDTO'
+            totalCount:
+              type: integer
+              format: int64
+    CreateCommodityRequest:
+      type: object
+      properties:
+        commodity:
+          $ref: '#/components/schemas/CreateCommodityDTO'
+    CreateCommodityResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    ModifyCommodityRequest:
+      type: object
+      properties:
+        commodity:
+          $ref: '#/components/schemas/CommodityDTO'
+    ModifyCommodityResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    DeleteCommodityRequest:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteCommodityResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    CreateCommodityDTO:
+      type: object
+      required:
+        - name
+        - compId
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        purchasePrice:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        unit:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        warranty:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        compId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    CommodityDTO:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        purchasePrice:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        unit:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        warranty:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        compId:
+          $ref: '../common/common.yaml#/components/schemas/id'

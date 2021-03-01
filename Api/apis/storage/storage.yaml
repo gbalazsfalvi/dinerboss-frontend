@@ -1,0 +1,411 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /storage/create:
+    post:
+      tags:
+        - storage-controller
+      operationId: createStorage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateStorageRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateStorageResponse"
+  /storage/delete:
+    post:
+      tags:
+        - storage-controller
+      operationId: deleteStorage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteStorageRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteStorageResponse"
+  /storage/register-commodity:
+    post:
+      tags:
+        - storage-controller
+      operationId: registerCommodity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterCommodityRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterCommodityResponse"
+  /storage/register-tool:
+    post:
+      tags:
+        - storage-controller
+      operationId: registerTool
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterToolRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterToolResponse"
+  /storage/page-comm-registration:
+    post:
+      tags:
+        - storage-controller
+      operationId: pageCommRegistrations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageCommRegistrationsRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageCommRegistrationsResponse"
+  /storage/page-tool-registration:
+    post:
+      tags:
+        - storage-controller
+      operationId: pageToolRegistrations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageToolRegistrationsRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageToolRegistrationsResponse"
+  /storage/list-commodity-bystorage:
+    post:
+      tags:
+        - storage-controller
+      operationId: listCommodityByStorage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListCommodityByStorageRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListCommodityByStorageResponse"
+  /storage/list-tool-bystorage:
+    post:
+      tags:
+        - storage-controller
+      operationId: listToolByStorage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListToolByStorageRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListCommodityByStorageResponse"
+  /storage/getall-by-store:
+    post:
+      tags:
+        - storage-controller
+      operationId: getAllByStore
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetAllByStoreRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetAllByStoreResponse"
+  /storage/get-consumable-commodities:
+    post:
+      tags:
+        - storage-controller
+      operationId: getConsumableCommodities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetConsumableCommoditiesRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetConsumableCommoditiesResponse"
+components:
+  schemas:
+    CreateStorageRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        storeId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    CreateStorageResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    DeleteStorageRequest:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteStorageResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    RegisterCommodityRequest:
+      type: object
+      properties:
+        registration:
+          $ref: "#/components/schemas/RegistrationDTO"
+    RegisterCommodityResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    RegisterToolRequest:
+      type: object
+      properties:
+        registration:
+          $ref: "#/components/schemas/RegistrationDTO"
+    RegisterToolResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageCommRegistrationsRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageCommRegistrationsSearch'
+    PageCommRegistrationsSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            storageIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+            commodityIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+            customerIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+    PageCommRegistrationsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/CommodityRegistrationDTO'
+            totalCount:
+              type: integer
+              format: int64
+    PageToolRegistrationsRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageToolRegistrationsSearch'
+    PageToolRegistrationsSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            storageIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+            toolIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+            customerIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+    PageToolRegistrationsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/ToolRegistrationDTO'
+            totalCount:
+              type: integer
+              format: int64
+    ListCommodityByStorageRequest:
+      type: object
+      properties:
+        storageId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    ListToolByStorageRequest:
+      type: object
+      properties:
+        storageId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    ListCommodityByStorageResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/StorageContent'
+    GetAllByStoreRequest:
+      type: object
+      properties:
+        storeId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    GetAllByStoreResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+          properties:
+            storeIds:
+              type: array
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+    GetConsumableCommoditiesRequest:
+      type: object
+      properties:
+        storageId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        limit:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+    GetConsumableCommoditiesResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/StorageContent'
+    RegistrationDTO:
+      type: object
+      properties:
+        valueId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        storageId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        customerId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        quantity:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        in:
+          $ref: '../common/common.yaml#/components/schemas/in'
+    StorageContent:
+      type: object
+      properties:
+        commodity:
+          $ref: '../commodity-tools/commodity-tools.yaml#/components/schemas/CommodityDTO'
+        total:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+    CommodityRegistrationDTO:
+      type: object
+      properties:
+        date:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        quantity:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        in:
+          $ref: '../common/common.yaml#/components/schemas/in'
+        commodity:
+          $ref: '../commodity-tools/commodity-tools.yaml#/components/schemas/CommodityDTO'
+        customer:
+          $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
+        storageId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    ToolRegistrationDTO:
+      type: object
+      properties:
+        date:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        quantity:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        in:
+          $ref: '../common/common.yaml#/components/schemas/in'
+        commodity:
+          $ref: '../commodity-tools/commodity-tools.yaml#/components/schemas/CommodityDTO'
+        customer:
+          $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
+        storageId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+

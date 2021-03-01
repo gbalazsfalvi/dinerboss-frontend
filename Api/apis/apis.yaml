@@ -90,3 +90,56 @@ paths:
     $ref: './store/store.yaml#/paths/~1store~1revokeusers'
   /store/getcustomersbyid:
     $ref: './store/store.yaml#/paths/~1store~1getcustomersbyid'
+
+  #Commodity, Tools
+  /commodity/create:
+    $ref: './commodity-tools/commodity-tools.yaml#/paths/~1commodity~1create'
+  /commodity/modify:
+    $ref: './commodity-tools/commodity-tools.yaml#/paths/~1commodity~1modify'
+  /commodity/page:
+    $ref: './commodity-tools/commodity-tools.yaml#/paths/~1commodity~1page'
+  /commodity/delete:
+    $ref: './commodity-tools/commodity-tools.yaml#/paths/~1commodity~1delete'
+
+  /commodity/create-tool:
+    $ref: './commodity-tools/commodity-tools.yaml#/paths/~1commodity~1create-tool'
+  /commodity/delete-tool:
+    $ref: './commodity-tools/commodity-tools.yaml#/paths/~1commodity~1delete-tool'
+  /commodity/page-tool:
+    $ref: './commodity-tools/commodity-tools.yaml#/paths/~1commodity~1page-tool'
+
+  #Storage
+  /storage/create:
+    $ref: './storage/storage.yaml#/paths/~1storage~1create'
+  /storage/delete:
+    $ref: './storage/storage.yaml#/paths/~1storage~1delete'
+  /storage/register-commodity:
+    $ref: './storage/storage.yaml#/paths/~1storage~1register-commodity'
+  /storage/register-tool:
+    $ref: './storage/storage.yaml#/paths/~1storage~1register-tool'
+  /storage/page-comm-registration:
+    $ref: './storage/storage.yaml#/paths/~1storage~1page-comm-registration'
+  /storage/page-tool-registration:
+    $ref: './storage/storage.yaml#/paths/~1storage~1page-tool-registration'
+  /storage/list-commodity-bystorage:
+    $ref: './storage/storage.yaml#/paths/~1storage~1list-commodity-bystorage'
+  /storage/list-tool-bystorage:
+    $ref: './storage/storage.yaml#/paths/~1storage~1list-tool-bystorage'
+  /storage/getall-by-store:
+    $ref: './storage/storage.yaml#/paths/~1storage~1getall-by-store'
+  /storage/get-consumable-commodities:
+    $ref: './storage/storage.yaml#/paths/~1storage~1get-consumable-commodities'
+
+  #Checkout
+  /checkout/create:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1create'
+  /checkout/delete:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1delete'
+  /checkout/page:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1page'
+  /checkout/modify:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1modify'
+  /checkout/add-transmission:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1add-transmission'
+  /checkout/page-transmissions:
+    $ref: './checkout/checkout.yaml#/paths/~1checkout~1page-transmissions'

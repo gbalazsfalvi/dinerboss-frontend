@@ -42,6 +42,10 @@ const routes: Routes = [
       {
         // tslint:disable-next-line:max-line-length
         path: 'customers', loadChildren: () => import('./pages/customers/customers.module').then(m => m.CustomersModule)
+      },
+      {
+        // tslint:disable-next-line:max-line-length
+        path: 'commodities', loadChildren: () => import('./pages/commodity/commodity.module').then(m => m.CommodityModule)
       }
     ]
   },
