@@ -104,10 +104,11 @@ export class SuperadminStoresComponent extends BaseList<Store, StoreState, PageS
 
   }
   showCustomers(store: Store) {
+    const data = { store };
     const dialogRef = this.dialog.open(AssignAccountsComponent, {
       width: '60%',
       disableClose: true,
-      data: store
+      data
     });
 
 

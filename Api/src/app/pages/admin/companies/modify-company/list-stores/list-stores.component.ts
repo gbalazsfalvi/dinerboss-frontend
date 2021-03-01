@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ConfirmDeleteComponent } from 'src/app/common-base/confirm-delete/confirm-delete.component';
 import { AssignAccountsComponent } from 'src/app/pages/superadmin/dashboard/superadmin-stores/assign-accounts/assign-accounts.component';
+import { CurrentUserService } from 'src/app/services/auth/current-user.service';
 import { BaseList } from 'src/app/services/common/datasource-template/base-list';
 import { DateUtil } from 'src/app/services/common/date-util';
 import { NotificationService } from 'src/app/services/common/notification.service';
@@ -20,13 +21,14 @@ import { PageStoreSearch } from 'src/app/shared/openapi';
 export class ListStoresComponent extends BaseList<Store, StoreState, PageStoreSearch> {
   searchValueForm: FormControl = new FormControl();
   id: string;
+  storeIds: number[];
   constructor(
     private service: StoreService,
     private router: Router,
     private route: ActivatedRoute,
     private dialog: MatDialog,
-    private notify: NotificationService
-
+    private notify: NotificationService,
+    private currentUserService: CurrentUserService
   ) {
     super(service, router);
   }
@@ -41,7 +43,12 @@ export class ListStoresComponent extends BaseList<Store, StoreState, PageStoreSe
     this.searchControlInit(this.searchValueForm);
   }
   initDataSource(): void {
-
+    const ids = this.currentUserService.getCompanies().map(p => p.id);
+    this.service.getStoresByCompIds(ids).subscribe(() => {
+      const stores = this.service.getAll();
+      const storeIds = stores.map(s => s.id);
+      this.storeIds = storeIds;
+    });
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
@@ -101,10 +108,14 @@ export class ListStoresComponent extends BaseList<Store, StoreState, PageStoreSe
 
   }
   showCustomers(store: Store) {
+    const data = {
+      store,
+      storeIds: this.storeIds
+    };
     const dialogRef = this.dialog.open(AssignAccountsComponent, {
       width: '60%',
       disableClose: true,
-      data: store
+      data
     });
 
 

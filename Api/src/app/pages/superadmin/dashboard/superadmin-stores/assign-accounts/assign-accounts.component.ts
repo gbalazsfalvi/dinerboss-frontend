@@ -15,11 +15,12 @@ import { StoreService } from 'src/app/services/store/store.service';
 export class AssignAccountsComponent implements OnInit {
   availableCustomerList: CustomerProfileDO[] = [];
   selectedCustomerList: CustomerProfileDO[] = [];
+
   ownerForm = new FormGroup({
     owners: new FormControl(null, [Validators.required])
   });
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: Store,
+    @Inject(MAT_DIALOG_DATA) public data,
     private service: StoreService,
     private customerService: CustomerService,
     private notify: NotificationService
@@ -31,8 +32,14 @@ export class AssignAccountsComponent implements OnInit {
       this.availableCustomerList = this.customerService.getAll();
 
     });
+    if (this.data.storeIds) {
+      console.log(this.data.storeIds);
 
-    this.service.getCustomersByStoreId({ storeId: this.data.id }).subscribe((resp) => {
+      this.customerService.getByStoreIds(this.data.storeIds).subscribe((resp) => {
+        this.availableCustomerList = toCustomers(resp.data);
+      });
+    }
+    this.service.getCustomersByStoreId({ storeId: this.data.store.id }).subscribe((resp) => {
       this.selectedCustomerList = toCustomers(resp.customers);
     });
   }
@@ -48,7 +55,7 @@ export class AssignAccountsComponent implements OnInit {
   saveUsers() {
     const userIds = this.selectedCustomerList.map(p => p.id);
 
-    this.service.assignUsers({ userIds, storeId: this.data.id }).subscribe((resp) => {
+    this.service.assignUsers({ userIds, storeId: this.data.store.id }).subscribe((resp) => {
       this.notify.successMessage('Felhasználók hozzárendelése sikeres.');
     }, () => {
       this.notify.error('Sikertelen hozzárendelés.')

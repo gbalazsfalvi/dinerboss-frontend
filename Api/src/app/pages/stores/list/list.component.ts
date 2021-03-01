@@ -21,6 +21,7 @@ import { AssignAccountsComponent } from '../../superadmin/dashboard/superadmin-s
 export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> {
   searchValueForm: FormControl = new FormControl();
   id: string;
+  storeIds: number[];
   constructor(
     private service: StoreService,
     private router: Router,
@@ -42,7 +43,12 @@ export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> 
     this.searchControlInit(this.searchValueForm);
   }
   initDataSource(): void {
-
+    const ids = this.currentUserService.getCompanies().map(p => p.id);
+    this.service.getStoresByCompIds(ids).subscribe(() => {
+      const stores = this.service.getAll();
+      const storeIds = stores.map(s => s.id);
+      this.storeIds = storeIds;
+    });
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
@@ -113,10 +119,14 @@ export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> 
 
   }
   showCustomers(store: Store) {
+    const data = {
+      store,
+      storeIds: this.storeIds
+    };
     const dialogRef = this.dialog.open(AssignAccountsComponent, {
       width: '60%',
       disableClose: true,
-      data: store
+      data
     });
 
 

@@ -35,6 +35,9 @@ export class AdminLayoutComponent implements OnInit {
     this.router.navigate(['/']);
     this.service.destroyAll();
   }
+  openCustomers() {
+    this.router.navigate(['/admin/customers']);
+  }
   // tslint:disable-next-line:use-lifecycle-interface
   ngOnDestroy(): void {
     this.mobileQuery.removeListener(this._mobileQueryListener);

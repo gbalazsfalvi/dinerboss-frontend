@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 // tslint:disable-next-line:max-line-length
-import { PageCustomersSearch, CustomerControllerService, CreateCustomerDTO, CreateCustomerResponse, ModifyCustomerResponse, ModifyCustomerRequest, CustomerProfileDTO, LoginCustomerRequest, LoginCustomerResponse, PageCustomersResponse } from 'src/app/shared/openapi';
+import { PageCustomersSearch, CustomerControllerService, CreateCustomerDTO, CreateCustomerResponse, ModifyCustomerResponse, ModifyCustomerRequest, CustomerProfileDTO, LoginCustomerRequest, LoginCustomerResponse, PageCustomersResponse, GetCustomerByEmailRequest, GetCustomerByEmailResponse, DeleteCustomerResponse } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
@@ -39,6 +39,20 @@ export class CustomerService extends BasePageableAkitaService<CustomerProfileDO,
             })
         );
     }
+    getByEmail(email: string): Observable<GetCustomerByEmailResponse> {
+        return this.controller.getCustomerByEmail({ email }).pipe(
+            map((response: GetCustomerByEmailResponse) => {
+                return response;
+            })
+        );
+    }
+    delete(id: number): Observable<DeleteCustomerResponse> {
+        return this.controller.deleteCustomer({ id }).pipe(
+            map((response: DeleteCustomerResponse) => {
+                return response;
+            })
+        );
+    }
     login(dto: LoginCustomerRequest): Observable<LoginCustomerResponse> {
         return this.controller.loginCustomer(dto).pipe(
             map((response: LoginCustomerResponse) => {
@@ -71,5 +85,18 @@ export class CustomerService extends BasePageableAkitaService<CustomerProfileDO,
                 }
             })
         );
+    }
+    getByStoreIds(storeIds): Observable<PageCustomersResponse> {
+        return this.controller.pageCustomers({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+                storeIds
+            }
+        });
     }
 }

@@ -18,5 +18,7 @@ export interface PageCustomersSearch {
     firstName?: string;
     lastName?: string;
     email?: string;
+    customerIds?: Array<number>;
+    storeIds?: Array<number>;
 }
 

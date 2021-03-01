@@ -130,6 +130,16 @@ components:
               $ref: '../common/common.yaml#/components/schemas/name'
             email:
               $ref: '../common/common.yaml#/components/schemas/emailLike'
+            customerIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+            storeIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
     DeleteCustomerRequest:
       type: object
       properties:
