@@ -14,7 +14,7 @@ export interface Store extends Identifiable<StoreState> {
     company?: CompanyDTO;
 }
 export function toStores(storeDTO: StoreDTO[]): Store[] {
-    return storeDTO.map(dto => toStore(dto));
+    return storeDTO?.map(dto => toStore(dto));
 }
 
 export function toStore(storeDTO: StoreDTO): Store {

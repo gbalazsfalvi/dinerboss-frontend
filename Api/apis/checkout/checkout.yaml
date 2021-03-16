@@ -300,7 +300,7 @@ components:
           $ref: '../common/common.yaml#/components/schemas/dateTime'
         comment:
           $ref: '../common/common.yaml#/components/schemas/comment'
-        in:
+        invalue:
           $ref: '../common/common.yaml#/components/schemas/in'
         customer:
           $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'

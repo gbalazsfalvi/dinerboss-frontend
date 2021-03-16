@@ -93,4 +93,27 @@ export class CompanyService extends BasePageableAkitaService<Company, CompanySta
             })
         );
     }
+    refreshAll(): Observable<void> {
+        return this.controller.pageCompanies({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+            }
+        }).pipe(
+            map((response: PageCompaniesResponse) => {
+                for (const dto of response.data) {
+                    const existEntity = this.query.getEntity(dto.id);
+                    if (existEntity) {
+                        this.store.update(existEntity.id, toCompany(dto));
+                    } else {
+                        this.store.add(toCompany(dto));
+                    }
+                }
+            })
+        );
+    }
 }

@@ -17,7 +17,7 @@ export interface TransmissionDTO {
     id?: number;
     date?: Date;
     comment?: string;
-    _in: boolean;
+    invalue?: boolean;
     customer?: CustomerProfileDTO;
     checkout?: CheckoutDTO;
     money?: number;

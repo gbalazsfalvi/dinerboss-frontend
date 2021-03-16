@@ -116,7 +116,9 @@ export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> 
   }
   onEdit(row) {
     this.router.navigate(['modify-store', row.id], { relativeTo: this.route });
-
+  }
+  addReport(row) {
+    this.router.navigate(['addreport', row.id], { relativeTo: this.route });
   }
   showCustomers(store: Store) {
     const data = {

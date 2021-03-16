@@ -127,6 +127,8 @@ paths:
     $ref: './storage/storage.yaml#/paths/~1storage~1list-tool-bystorage'
   /storage/getall-by-store:
     $ref: './storage/storage.yaml#/paths/~1storage~1getall-by-store'
+  /storage/get-by-id:
+    $ref: './storage/storage.yaml#/paths/~1storage~1get-by-id'
   /storage/get-consumable-commodities:
     $ref: './storage/storage.yaml#/paths/~1storage~1get-consumable-commodities'
 
@@ -143,3 +145,9 @@ paths:
     $ref: './checkout/checkout.yaml#/paths/~1checkout~1add-transmission'
   /checkout/page-transmissions:
     $ref: './checkout/checkout.yaml#/paths/~1checkout~1page-transmissions'
+
+  #Report
+  /report/create:
+    $ref: './reports/reports.yaml#/paths/~1report~1create'
+  /report/page:
+    $ref: './reports/reports.yaml#/paths/~1report~1page'

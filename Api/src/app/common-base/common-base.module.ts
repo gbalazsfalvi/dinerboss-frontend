@@ -11,6 +11,8 @@ import { CtPageHeaderDirective } from './base-page/page-header.directive';
 import { CtPageFooterDirective } from './base-page/page-footer.directive';
 import { ConfirmDeleteComponent } from './confirm-delete/confirm-delete.component';
 import { BasePicklistComponent } from './base-picklist/base-picklist.component';
+// tslint:disable-next-line:max-line-length
+import { IgxAvatarModule, IgxFilterModule, IgxIconModule, IgxListModule, IgxInputGroupModule, IgxButtonGroupModule } from 'igniteui-angular';
 
 
 
@@ -25,7 +27,8 @@ import { BasePicklistComponent } from './base-picklist/base-picklist.component';
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
-    FormsModule, RouterModule
+    FormsModule, RouterModule,
+
   ], exports: [BasePageComponent, CtPageHeaderDirective,
     CtPageContentDirective,
     CtPageFooterDirective,

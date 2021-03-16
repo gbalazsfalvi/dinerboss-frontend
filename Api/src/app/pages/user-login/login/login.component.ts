@@ -37,12 +37,12 @@ export class LoginComponent implements OnInit, AfterViewInit {
     const pw = this.loginForm.get('password').value;
     this.service.login({ email, password: pw }).subscribe((res) => {
       if (res != null && res.rc === 0) {
-        const role = res.admin.companies.length > 0 ? 2 : res.admin.stores.length > 0 ? 3 : undefined;
+        const role = res.admin.companies && res.admin.companies.length > 0 ? 2 : res.admin.stores.length > 0 ? 3 : undefined;
         // tslint:disable-next-line:max-line-length
-        this.currentUserService.create({ email: res.admin.email, firstName: res.admin.firstName, lastName: res.admin.lastName, role, companies: toCompanies(res.admin.companies), stores: toStores(res.admin.stores) });
-        setTimeout(() => {
-          this.router.navigate(['/admin/'], { relativeTo: this.route });
-        }, 3000);
+        this.currentUserService.create({ id: res.admin.id, email: res.admin.email, firstName: res.admin.firstName, lastName: res.admin.lastName, role, companies: toCompanies(res.admin.companies), stores: toStores(res.admin.stores) });
+        this.router.navigate(['/admin/'], { relativeTo: this.route });
+        console.log(role);
+
       }
 
     });

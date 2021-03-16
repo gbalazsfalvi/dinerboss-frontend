@@ -11,10 +11,11 @@
  */
 import { ResponseBase } from './responseBase';
 import { GetAllByStoreResponseAllOf } from './getAllByStoreResponseAllOf';
+import { StorageDTO } from './storageDTO';
 
 
 export interface GetAllByStoreResponse { 
     rc: number;
-    storeIds?: Array<number>;
+    stores?: Array<StorageDTO>;
 }
 

@@ -45,7 +45,7 @@
     </ng-container>
     <ng-container matColumnDef="name">
         <mat-header-cell *matHeaderCellDef mat-sort-header>
-            <mat-label [translate]="'label.name'">Üzlet neve</mat-label>
+            <mat-label [translate]="'label.name'">Alapanyag neve</mat-label>
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
             <mat-label>{{element.name}}</mat-label>
@@ -94,8 +94,7 @@
             <mat-label [translate]="'label.actions'">Műveletek</mat-label>
         </mat-header-cell>
         <mat-cell *matCellDef="let row">
-            <button *ngIf="!id" mat-icon-button matTooltip="Szerkesztés" matTooltipPosition="above"
-                (click)="onEdit(row)">
+            <button mat-icon-button matTooltip="Szerkesztés" matTooltipPosition="above" (click)="onEdit(row)">
                 <mat-icon color="accent">edit</mat-icon>
             </button>
             <button mat-icon-button matTooltip="Törlés" matTooltipPosition="above" (click)="onDelete(row)">

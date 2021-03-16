@@ -2,6 +2,7 @@ import { Company } from '../company/company.model';
 import { Store } from '../store/store.model';
 
 export interface CurrentUser {
+    id: number;
     email?: string;
     firstName?: string;
     lastName?: string;
@@ -12,6 +13,7 @@ export interface CurrentUser {
 const STORAGE_KEY = 'currentUser';
 
 export class CurrentUserProfileModel {
+    id: number;
     email?: string;
     firstName?: string;
     lastName?: string;
@@ -29,6 +31,7 @@ export class CurrentUserProfileModel {
     // tslint:disable-next-line:typedef
     toJSON() {
         return JSON.stringify({
+            id: this.id,
             email: this.email,
             firstName: this.firstName,
             lastName: this.lastName,
@@ -49,6 +52,7 @@ export class CurrentUserProfileModel {
 
     destroy(): void {
         sessionStorage.removeItem(STORAGE_KEY);
+        this.id = undefined;
         this.email = undefined;
         this.firstName = undefined;
         this.lastName = undefined;

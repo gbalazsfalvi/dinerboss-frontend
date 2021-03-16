@@ -37,11 +37,16 @@ export class AssignAccountsComponent implements OnInit {
 
       this.customerService.getByStoreIds(this.data.storeIds).subscribe((resp) => {
         this.availableCustomerList = toCustomers(resp.data);
+      }, () => {
+        this.availableCustomerList = [];
       });
     }
-    this.service.getCustomersByStoreId({ storeId: this.data.store.id }).subscribe((resp) => {
-      this.selectedCustomerList = toCustomers(resp.customers);
-    });
+    if (this.availableCustomerList.length > 0) {
+      this.service.getCustomersByStoreId({ storeId: this.data.store.id }).subscribe((resp) => {
+        this.selectedCustomerList = toCustomers(resp.customers);
+      });
+    }
+
   }
 
   customerChanged($event) {

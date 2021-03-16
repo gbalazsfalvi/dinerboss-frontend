@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
+import { ConfirmDeleteComponent } from 'src/app/common-base/confirm-delete/confirm-delete.component';
 import { CurrentUserService } from 'src/app/services/auth/current-user.service';
 import { Commodity } from 'src/app/services/commodities/commodity.model';
 import { CommodityService } from 'src/app/services/commodities/commodity.service';
@@ -78,5 +79,29 @@ export class ListCommoditiesComponent extends BaseList<Commodity, CommodityState
   }
   onCreate() {
     this.router.navigate(['create'], { relativeTo: this.route });
+  }
+  onDelete(row) {
+    const deleteTitle = 'Alapanyag törlése';
+    const dialogRef = this.dialog.open(ConfirmDeleteComponent, {
+      width: '500px',
+      height: '200px',
+      disableClose: true,
+      data: deleteTitle
+    });
+    const dialogSub = dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.service.delete(row.id).subscribe((resp) => {
+          this.notify.successMessage('Sikeres törlés.');
+          this.loadDataSource();
+        });
+      }
+    }, () => {
+      this.notify.error('Törlés sikertelen');
+
+    });
+  }
+  onEdit(row: Commodity) {
+    this.router.navigate([row.id, 'modify-commodity'], { relativeTo: this.route });
+
   }
 }

@@ -13,6 +13,8 @@ export class AdminLayoutComponent implements OnInit {
   collapsedNav: boolean;
   mobileQuery: MediaQueryList;
   // tslint:disable-next-line:variable-name
+  userName;
+  // tslint:disable-next-line:variable-name
   private _mobileQueryListener: () => void;
   constructor(
     changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,
@@ -23,7 +25,7 @@ export class AdminLayoutComponent implements OnInit {
   }
 
   ngOnInit() {
-
+    this.userName = this.service.getFirstName() + ' ' + this.service.getLastName();
   }
   openCompanies(): void {
     this.router.navigate(['/admin']);
@@ -40,6 +42,15 @@ export class AdminLayoutComponent implements OnInit {
   }
   openCommodities() {
     this.router.navigate(['/admin/commodities']);
+  }
+  openStorage() {
+    this.router.navigate(['/admin/storages']);
+  }
+  openCheckout() {
+    this.router.navigate(['/admin/checkouts']);
+  }
+  openReport() {
+    this.router.navigate(['/admin/report']);
   }
   // tslint:disable-next-line:use-lifecycle-interface
   ngOnDestroy(): void {

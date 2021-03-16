@@ -4,6 +4,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { Optional } from '@angular/core';
 import { SkipSelf } from '@angular/core';
 import { SuperadminGuard } from 'src/app/pages/example/superadmin.guard';
+import { ReportGuard } from 'src/app/pages/report/report.guard';
+import { AdminGuard } from 'src/app/pages/admin/admin.guard';
 
 @NgModule({
   declarations: [],
@@ -13,7 +15,9 @@ import { SuperadminGuard } from 'src/app/pages/example/superadmin.guard';
   ],
   providers:
     [
-      SuperadminGuard
+      SuperadminGuard,
+      ReportGuard,
+      AdminGuard
     ]
 })
 export class DomainModule {

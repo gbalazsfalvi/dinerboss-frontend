@@ -12,6 +12,6 @@
 
 
 export interface GetAllByStoreRequest { 
-    storeId?: number;
+    storeIds?: Array<number>;
 }
 

@@ -1,7 +1,9 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AdminLayoutComponent } from './pages/admin/admin-layout/admin-layout.component';
+import { AdminGuard } from './pages/admin/admin.guard';
 import { SuperadminGuard } from './pages/example/superadmin.guard';
+import { ReportGuard } from './pages/report/report.guard';
 import { CreateStoreComponent } from './pages/superadmin/dashboard/superadmin-stores/create-store/create-store.component';
 import { SuperadminLayoutComponent } from './pages/superadmin/superadmin-layout/superadmin-layout.component';
 
@@ -46,8 +48,20 @@ const routes: Routes = [
       {
         // tslint:disable-next-line:max-line-length
         path: 'commodities', loadChildren: () => import('./pages/commodity/commodity.module').then(m => m.CommodityModule)
+      },
+      {
+        // tslint:disable-next-line:max-line-length
+        path: 'storages', loadChildren: () => import('./pages/storages/storages.module').then(m => m.StoragesModule)
+      },
+      {
+        // tslint:disable-next-line:max-line-length
+        path: 'checkouts', loadChildren: () => import('./pages/checkout/checkout.module').then(m => m.CheckoutModule)
+      },
+      {
+        // tslint:disable-next-line:max-line-length
+        path: 'report', loadChildren: () => import('./pages/report/report.module').then(m => m.ReportModule), canActivate: [ReportGuard]
       }
-    ]
+    ], canActivate: [AdminGuard]
   },
 ];
 

@@ -16,7 +16,7 @@ import { CommodityDTO } from './commodityDTO';
 export interface CommodityRegistrationDTO { 
     date?: Date;
     quantity?: number;
-    _in?: boolean;
+    invalue?: boolean;
     commodity?: CommodityDTO;
     customer?: CustomerProfileDTO;
     storageId?: number;

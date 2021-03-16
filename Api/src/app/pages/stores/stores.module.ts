@@ -9,11 +9,12 @@ import { SuperadminRoutingModule } from '../superadmin/superadmin-routing.module
 import { StoresRoutingModule } from './stores-routing.module';
 import { CreateComponent } from './create/create.component';
 import { ModifyComponent } from './modify/modify.component';
+import { AddreportComponent } from './addreport/addreport.component';
 
 
 
 @NgModule({
-  declarations: [ListComponent, CreateComponent, ModifyComponent],
+  declarations: [ListComponent, CreateComponent, ModifyComponent, AddreportComponent],
   imports: [
     CommonModule,
     MaterialModule,

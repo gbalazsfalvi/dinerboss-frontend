@@ -9,11 +9,14 @@ import { MaterialModule } from 'src/app/shared/material/material.module';
 import { ListCommoditiesComponent } from './commodities-tools/list-commodities/list-commodities.component';
 import { ListToolsComponent } from './commodities-tools/list-tools/list-tools.component';
 import { CreateCommodityComponent } from './commodities-tools/create-commodity/create-commodity.component';
+import { ModifyCommodityComponent } from './commodities-tools/modify-commodity/modify-commodity.component';
+import { CreateToolComponent } from './commodities-tools/create-tool/create-tool.component';
 
 
 
 @NgModule({
-  declarations: [CommoditiesToolsComponent, ListCommoditiesComponent, ListToolsComponent, CreateCommodityComponent],
+  // tslint:disable-next-line:max-line-length
+  declarations: [CommoditiesToolsComponent, ListCommoditiesComponent, ListToolsComponent, CreateCommodityComponent, ModifyCommodityComponent, CreateToolComponent],
   imports: [
     CommonModule,
     CommoditiesRoutingModule,

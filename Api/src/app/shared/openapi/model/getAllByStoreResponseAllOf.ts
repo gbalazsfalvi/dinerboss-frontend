@@ -9,9 +9,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { StorageDTO } from './storageDTO';
 
 
 export interface GetAllByStoreResponseAllOf { 
-    storeIds?: Array<number>;
+    stores?: Array<StorageDTO>;
 }
 

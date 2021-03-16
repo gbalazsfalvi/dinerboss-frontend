@@ -1,0 +1,132 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /report/create:
+    post:
+      tags:
+        - report-controller
+      operationId: createReport
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateReportResponse"
+  /report/page:
+    post:
+      tags:
+        - report-controller
+      operationId: pageReport
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageReportRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageReportResponse"
+components:
+  schemas:
+    CreateReportRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        report:
+          $ref: "#/components/schemas/CreateReportDTO"
+    CreateReportResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+    PageReportRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageReportSearch'
+    PageReportSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            date:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            storeIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+            customerIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
+    PageReportResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/ReportDTO'
+            totalCount:
+              type: integer
+              format: int64
+    CreateReportDTO:
+      type: object
+      required:
+        - customerId
+        - storeId
+      properties:
+        customerId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        storeId:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        income:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        expense:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+        date:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+    ReportDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        customer:
+          $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
+        store:
+          $ref: '../store/store.yaml#/components/schemas/StoreDTO'
+        income:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        expense:
+          $ref: '../common/common.yaml#/components/schemas/simpleNumber'
+        comment:
+          $ref: '../common/common.yaml#/components/schemas/comment'
+        date:
+          $ref: '../common/common.yaml#/components/schemas/comment'

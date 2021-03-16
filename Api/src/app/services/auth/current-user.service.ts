@@ -27,7 +27,9 @@ export class CurrentUserService {
         resetStores();
     }
 
-
+    public getId(): number {
+        return this.currentUserProfile.id;
+    }
     public getEmail(): string {
         return this.currentUserProfile.email;
     }
@@ -49,10 +51,8 @@ export class CurrentUserService {
     }
 
     isAuthorized(): boolean {
-
-        const adminRole = 1;
+        const adminRole = 2;
         const currentRole = this.getRole();
         return (adminRole === currentRole);
-
     }
 }

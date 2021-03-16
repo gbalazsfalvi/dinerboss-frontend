@@ -1,0 +1,8 @@
+.blur {
+    color: transparent;
+    text-shadow: 0 0 8px #000;
+}
+.normal {
+    color: black;
+    text-shadow: 0 0 0;
+}

@@ -5,7 +5,7 @@
         <mat-icon>menu</mat-icon>
     </button>
 
-    <button mat-button fxHide.xs>
+    <!--  <button mat-button fxHide.xs>
         <mat-icon class="mr">help</mat-icon>
         <a href="#about">Bemutatkozás</a>
     </button>
@@ -20,12 +20,12 @@
     <button mat-button fxHide.xs>
         <mat-icon class="mr">phone</mat-icon>
         <a href="#ajanlat">Ajánlatkérés</a>
-    </button>
+    </button> -->
     <span fxFlex></span>
 
-    <button mat-button fxHide.xs>
-        <mat-icon class="mr">login</mat-icon>
-        Bejelentkezés
+    <button mat-button fxHide.xs style="font-size: large;">
+
+        {{userName}}
     </button>
 
 
@@ -43,13 +43,22 @@
                 <mat-icon matTooltip="Cégek" [matTooltipPosition]="'right'">account_balance</mat-icon>
             </li>
             <li (click)="openStores()">
-                <mat-icon matTooltip="Üzletek" [matTooltipPosition]="'right'">store</mat-icon>
+                <mat-icon matTooltip="Üzletek" [matTooltipPosition]="'right'">storefront</mat-icon>
             </li>
             <li (click)="openCustomers()">
                 <mat-icon matTooltip="Ügyfelek" [matTooltipPosition]="'right'">people</mat-icon>
             </li>
             <li (click)="openCommodities()">
                 <mat-icon matTooltip="Alapanyagok/Eszközök" [matTooltipPosition]="'right'">fastfood</mat-icon>
+            </li>
+            <li (click)="openStorage()">
+                <mat-icon matTooltip="Raktárak" [matTooltipPosition]="'right'">food_bank</mat-icon>
+            </li>
+            <li (click)="openCheckout()">
+                <mat-icon matTooltip="Kasszák" [matTooltipPosition]="'right'">attach_money</mat-icon>
+            </li>
+            <li (click)="openReport()">
+                <mat-icon matTooltip="Jelentések" [matTooltipPosition]="'right'">list_alt</mat-icon>
             </li>
             <li (click)="doDestroy()">
                 <div class="row">

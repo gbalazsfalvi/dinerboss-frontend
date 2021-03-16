@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
+import { ConfirmDeleteComponent } from 'src/app/common-base/confirm-delete/confirm-delete.component';
 import { CurrentUserService } from 'src/app/services/auth/current-user.service';
 import { BaseList } from 'src/app/services/common/datasource-template/base-list';
 import { DateUtil } from 'src/app/services/common/date-util';
@@ -71,5 +72,32 @@ export class ListToolsComponent extends BaseList<Tool, ToolState, PageCommodityS
   // tslint:disable-next-line:typedef
   localizeDate(date: Date) {
     return DateUtil.getDate(date);
+  }
+  onCreate() {
+    this.router.navigate(['create-tool'], { relativeTo: this.route });
+  }
+  onDelete(row) {
+    const deleteTitle = 'Eszköz törlése';
+    const dialogRef = this.dialog.open(ConfirmDeleteComponent, {
+      width: '500px',
+      height: '200px',
+      disableClose: true,
+      data: deleteTitle
+    });
+    const dialogSub = dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.service.delete(row.id).subscribe((resp) => {
+          this.notify.successMessage('Sikeres törlés.');
+          this.loadDataSource();
+        });
+      }
+    }, () => {
+      this.notify.error('Törlés sikertelen');
+
+    });
+  }
+  onEdit(row: Tool) {
+    this.router.navigate([row.id, 'modify-tool'], { relativeTo: this.route });
+
   }
 }

@@ -102,6 +102,10 @@
             <mat-label [translate]="'label.actions'">Műveletek</mat-label>
         </mat-header-cell>
         <mat-cell *matCellDef="let row">
+            <button mat-icon-button matTooltip="Napi jelentés leadás" matTooltipPosition="above"
+                (click)="addReport(row)">
+                <mat-icon color="accent">list_alt</mat-icon>
+            </button>
             <button mat-icon-button matTooltip="Alkalmazottak hozzárendelése" matTooltipPosition="above"
                 (click)="showCustomers(row)">
                 <mat-icon color="accent">groups</mat-icon>

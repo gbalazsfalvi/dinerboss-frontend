@@ -158,6 +158,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/GetAllByStoreResponse"
+  /storage/get-by-id:
+    post:
+      tags:
+        - storage-controller
+      operationId: getStorageById
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetStorageByIdRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetStorageByIdResponse"
   /storage/get-consumable-commodities:
     post:
       tags:
@@ -327,8 +344,10 @@ components:
     GetAllByStoreRequest:
       type: object
       properties:
-        storeId:
-          $ref: '../common/common.yaml#/components/schemas/id'
+        storeIds:
+          type: array
+          items:
+            $ref: '../common/common.yaml#/components/schemas/id'
     GetAllByStoreResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
@@ -336,10 +355,24 @@ components:
           required:
             - data
           properties:
-            storeIds:
+            stores:
               type: array
               items:
-                $ref: '../common/common.yaml#/components/schemas/id'
+                $ref: '#/components/schemas/StorageDTO'
+    GetStorageByIdRequest:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    GetStorageByIdResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+          properties:
+            store:
+              $ref: '#/components/schemas/StorageDTO'
     GetConsumableCommoditiesRequest:
       type: object
       properties:
@@ -385,7 +418,7 @@ components:
           $ref: '../common/common.yaml#/components/schemas/dateTime'
         quantity:
           $ref: '../common/common.yaml#/components/schemas/simpleNumber'
-        in:
+        invalue:
           $ref: '../common/common.yaml#/components/schemas/in'
         commodity:
           $ref: '../commodity-tools/commodity-tools.yaml#/components/schemas/CommodityDTO'
@@ -393,6 +426,13 @@ components:
           $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
         storageId:
           $ref: '../common/common.yaml#/components/schemas/id'
+    StorageDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        store:
+          $ref: '../store/store.yaml#/components/schemas/StoreDTO'
     ToolRegistrationDTO:
       type: object
       properties:
@@ -400,7 +440,7 @@ components:
           $ref: '../common/common.yaml#/components/schemas/dateTime'
         quantity:
           $ref: '../common/common.yaml#/components/schemas/simpleNumber'
-        in:
+        invalue:
           $ref: '../common/common.yaml#/components/schemas/in'
         commodity:
           $ref: '../commodity-tools/commodity-tools.yaml#/components/schemas/CommodityDTO'
