@@ -70,6 +70,10 @@ paths:
     $ref: './company/company.yaml#/paths/~1company~1assignowners'
   /company/getbycompanyid:
     $ref: './company/company.yaml#/paths/~1company~1getcustomersbyid'
+  /company/stat-store-incomes:
+    $ref: './company/company.yaml#/paths/~1company~1stat-store-incomes'
+  /company/stat-store-reports:
+    $ref: './company/company.yaml#/paths/~1company~1stat-store-reports'
 
   #Store
   /store/page:

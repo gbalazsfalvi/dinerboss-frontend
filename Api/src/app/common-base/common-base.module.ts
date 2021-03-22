@@ -13,6 +13,7 @@ import { ConfirmDeleteComponent } from './confirm-delete/confirm-delete.componen
 import { BasePicklistComponent } from './base-picklist/base-picklist.component';
 // tslint:disable-next-line:max-line-length
 import { IgxAvatarModule, IgxFilterModule, IgxIconModule, IgxListModule, IgxInputGroupModule, IgxButtonGroupModule } from 'igniteui-angular';
+import { SimpleCardComponent } from './simple-card/simple-card.component';
 
 
 
@@ -22,7 +23,8 @@ import { IgxAvatarModule, IgxFilterModule, IgxIconModule, IgxListModule, IgxInpu
     CtPageContentDirective,
     CtPageFooterDirective,
     ConfirmDeleteComponent,
-    BasePicklistComponent],
+    BasePicklistComponent,
+    SimpleCardComponent],
   imports: [
     CommonModule,
     MaterialModule,
@@ -32,6 +34,7 @@ import { IgxAvatarModule, IgxFilterModule, IgxIconModule, IgxListModule, IgxInpu
   ], exports: [BasePageComponent, CtPageHeaderDirective,
     CtPageContentDirective,
     CtPageFooterDirective,
-    BasePicklistComponent]
+    BasePicklistComponent,
+    SimpleCardComponent]
 })
 export class CommonBaseModule { }

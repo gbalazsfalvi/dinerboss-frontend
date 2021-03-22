@@ -23,6 +23,7 @@
     "@angular/platform-browser-dynamic": "^10.1.6",
     "@angular/router": "^10.1.6",
     "@datorama/akita": "^6.0.1",
+    "@swimlane/ngx-charts": "^17.0.1",
     "akita-filters-plugin": "^4.1.1",
     "bootstrap": "^4.6.0",
     "igniteui-angular": "^11.1.2",

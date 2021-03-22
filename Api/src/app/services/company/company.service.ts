@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 // tslint:disable-next-line:max-line-length
-import { AssignOwnersResponse, CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, CustomerProfileDTO, DeleteCompanyResponse, GetByCompanyIdResponse, GetCompanyByNameResponse, ModifyCompanyRequest, ModifyCompanyResponse, PageCompaniesResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
+import { AssignOwnersResponse, CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, CustomerProfileDTO, DeleteCompanyResponse, GetByCompanyIdResponse, GetCompanyByNameResponse, GetStoreIncomesRequest, GetStoreIncomesResponse, GetStoreReportsRequest, GetStoreReportsResponse, ModifyCompanyRequest, ModifyCompanyResponse, PageCompaniesResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
@@ -113,6 +113,20 @@ export class CompanyService extends BasePageableAkitaService<Company, CompanySta
                         this.store.add(toCompany(dto));
                     }
                 }
+            })
+        );
+    }
+    getStoreIncomes(dto: GetStoreIncomesRequest): Observable<GetStoreIncomesResponse> {
+        return this.controller.getStoreIncomes(dto).pipe(
+            map((response: GetStoreIncomesResponse) => {
+                return response;
+            })
+        );
+    }
+    getStoreReports(dto: GetStoreReportsRequest): Observable<GetStoreReportsResponse> {
+        return this.controller.getStoreReports(dto).pipe(
+            map((response: GetStoreReportsResponse) => {
+                return response;
             })
         );
     }

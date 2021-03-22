@@ -60,6 +60,10 @@ const routes: Routes = [
       {
         // tslint:disable-next-line:max-line-length
         path: 'report', loadChildren: () => import('./pages/report/report.module').then(m => m.ReportModule), canActivate: [ReportGuard]
+      },
+      {
+        // tslint:disable-next-line:max-line-length
+        path: 'statistics', loadChildren: () => import('./pages/statistics/statistics.module').then(m => m.StatisticsModule), canActivate: [ReportGuard]
       }
     ], canActivate: [AdminGuard]
   },

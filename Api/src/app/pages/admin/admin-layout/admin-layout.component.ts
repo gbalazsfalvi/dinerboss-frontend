@@ -52,6 +52,9 @@ export class AdminLayoutComponent implements OnInit {
   openReport() {
     this.router.navigate(['/admin/report']);
   }
+  openStatistics() {
+    this.router.navigate(['/admin/statistics']);
+  }
   // tslint:disable-next-line:use-lifecycle-interface
   ngOnDestroy(): void {
     this.mobileQuery.removeListener(this._mobileQueryListener);

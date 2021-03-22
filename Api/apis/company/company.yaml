@@ -141,6 +141,40 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/GetByCompanyIdResponse"
+  /company/stat-store-incomes:
+    post:
+      tags:
+        - company-controller
+      operationId: getStoreIncomes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetStoreIncomesRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetStoreIncomesResponse"
+  /company/stat-store-reports:
+    post:
+      tags:
+        - company-controller
+      operationId: getStoreReports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetStoreReportsRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetStoreReportsResponse"
 
 
 components:
@@ -239,6 +273,42 @@ components:
               minItems: 1
               items:
                 $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
+    GetStoreIncomesRequest:
+      type: object
+      properties:
+        storeIds:
+          type: array
+          items:
+            $ref: '../common/common.yaml#/components/schemas/id'
+        days:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    GetStoreIncomesResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/StoreIncomeDTO'
+    GetStoreReportsRequest:
+      type: object
+      properties:
+        storeIds:
+          type: array
+          items:
+            $ref: '../common/common.yaml#/components/schemas/id'
+        days:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    GetStoreReportsResponse:
+        allOf:
+          - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+          - type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StoreIncomeDTO'
     ModifyCompanyRequest:
       type: object
       properties:
@@ -291,3 +361,19 @@ components:
           minItems: 1
           items:
             $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
+    StoreIncomeDTO:
+      type: object
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        series:
+          type: array
+          items:
+            $ref: '#/components/schemas/SeriesDTO'
+    SeriesDTO:
+      type: object
+      properties:
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        value:
+          $ref: '../common/common.yaml#/components/schemas/id'

@@ -27,6 +27,10 @@ import { GetByCompanyIdRequest } from '../model/models';
 import { GetByCompanyIdResponse } from '../model/models';
 import { GetCompanyByNameRequest } from '../model/models';
 import { GetCompanyByNameResponse } from '../model/models';
+import { GetStoreIncomesRequest } from '../model/models';
+import { GetStoreIncomesResponse } from '../model/models';
+import { GetStoreReportsRequest } from '../model/models';
+import { GetStoreReportsResponse } from '../model/models';
 import { ModifyCompanyRequest } from '../model/models';
 import { ModifyCompanyResponse } from '../model/models';
 import { PageCompaniesRequest } from '../model/models';
@@ -345,6 +349,108 @@ export class CompanyControllerService {
 
         return this.httpClient.post<GetByCompanyIdResponse>(`${this.configuration.basePath}/company/getbycompanyid`,
             getByCompanyIdRequest,
+            {
+                responseType: <any>responseType,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * @param getStoreIncomesRequest 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getStoreIncomes(getStoreIncomesRequest?: GetStoreIncomesRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<GetStoreIncomesResponse>;
+    public getStoreIncomes(getStoreIncomesRequest?: GetStoreIncomesRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpResponse<GetStoreIncomesResponse>>;
+    public getStoreIncomes(getStoreIncomesRequest?: GetStoreIncomesRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpEvent<GetStoreIncomesResponse>>;
+    public getStoreIncomes(getStoreIncomesRequest?: GetStoreIncomesRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json'}): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        let httpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (httpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            httpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType: 'text' | 'json' = 'json';
+        if(httpHeaderAcceptSelected && httpHeaderAcceptSelected.startsWith('text')) {
+            responseType = 'text';
+        }
+
+        return this.httpClient.post<GetStoreIncomesResponse>(`${this.configuration.basePath}/company/stat-store-incomes`,
+            getStoreIncomesRequest,
+            {
+                responseType: <any>responseType,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * @param getStoreReportsRequest 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getStoreReports(getStoreReportsRequest?: GetStoreReportsRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<GetStoreReportsResponse>;
+    public getStoreReports(getStoreReportsRequest?: GetStoreReportsRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpResponse<GetStoreReportsResponse>>;
+    public getStoreReports(getStoreReportsRequest?: GetStoreReportsRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json'}): Observable<HttpEvent<GetStoreReportsResponse>>;
+    public getStoreReports(getStoreReportsRequest?: GetStoreReportsRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json'}): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        let httpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (httpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            httpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (httpHeaderAcceptSelected !== undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType: 'text' | 'json' = 'json';
+        if(httpHeaderAcceptSelected && httpHeaderAcceptSelected.startsWith('text')) {
+            responseType = 'text';
+        }
+
+        return this.httpClient.post<GetStoreReportsResponse>(`${this.configuration.basePath}/company/stat-store-reports`,
+            getStoreReportsRequest,
             {
                 responseType: <any>responseType,
                 withCredentials: this.configuration.withCredentials,
