@@ -78,6 +78,23 @@ export class CheckoutService extends BasePageableAkitaService<Checkout, Checkout
             })
         );
     }
+    getChById(id: number): Observable<PageCheckoutResponse> {
+        return this.controller.pageCheckout({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+                storeIds: [id]
+            }
+        }).pipe(
+            map((response: PageCheckoutResponse) => {
+                return response;
+            })
+        );
+    }
 
     refreshById(id): Observable<void> {
         return this.controller.pageCheckout({
@@ -103,5 +120,6 @@ export class CheckoutService extends BasePageableAkitaService<Checkout, Checkout
             })
         );
     }
+
 
 }

@@ -3,9 +3,9 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { Optional } from '@angular/core';
 import { SkipSelf } from '@angular/core';
-import { SuperadminGuard } from 'src/app/pages/example/superadmin.guard';
 import { ReportGuard } from 'src/app/pages/report/report.guard';
 import { AdminGuard } from 'src/app/pages/admin/admin.guard';
+import { SuperadminGuard } from 'src/app/pages/superadmin/superadmin.guard';
 
 @NgModule({
   declarations: [],

@@ -37,17 +37,43 @@ export class CompanyDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
+    console.log(id);
 
     this.company = this.service.getById(id);
-    this.companyForm.get('name').setValue(this.company.name);
-    this.companyForm.get('name').disable();
-    this.companyForm.get('founded').setValue(this.company.founded);
-    this.companyForm.get('address').setValue(this.company.address);
+    if (!this.company) {
+      this.service.refreshByCompIds([Number(id)]).subscribe(() => {
+        this.company = this.service.getById(id);
+        this.companyForm.get('name').setValue(this.company.name);
+        this.companyForm.get('name').disable();
+        this.companyForm.get('founded').setValue(this.company.founded);
+        this.companyForm.get('address').setValue(this.company.address);
+        this.service.getCustomersByCompId(this.company.id).subscribe((resp) => {
+          this.selectedCustomerList = toCustomers(resp.customers);
+        }, () => {
+
+        });
+      });
+    } else {
+      this.companyForm.get('name').setValue(this.company.name);
+      this.companyForm.get('name').disable();
+      this.companyForm.get('founded').setValue(this.company.founded);
+      this.companyForm.get('address').setValue(this.company.address);
+      this.service.getCustomersByCompId(this.company.id).subscribe((resp) => {
+        this.selectedCustomerList = toCustomers(resp.customers);
+      }, () => {
+
+      });
+    }
+
 
     this.availableCustomerList = this.customerService.getAll();
-    this.service.getCustomersByCompId(this.company.id).subscribe((resp) => {
-      this.selectedCustomerList = toCustomers(resp.customers);
-    });
+
+    if (this.availableCustomerList.length === 0) {
+      this.customerService.refreshAll().subscribe(() => {
+        this.availableCustomerList = this.customerService.getAll();
+      });
+    }
+
 
   }
   localizeDate(date: Date) {

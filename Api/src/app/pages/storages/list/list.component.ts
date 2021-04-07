@@ -22,19 +22,28 @@ export class ListComponent implements OnInit {
     private currentUserService: CurrentUserService,
     private router: Router,
     private route: ActivatedRoute,
-    private dialog: MatDialog,
-    private notify: NotificationService
   ) { }
 
   public ngOnInit() {
     const ids = this.currentUserService.getCompanies().map(p => p.id);
-    this.storeService.getStoresByCompIds(ids).subscribe(() => {
-      const stores = this.storeService.getAll();
-      const storeIds = stores.map(s => s.id);
+    if (ids.length > 0) {
+      this.storeService.getStoresByCompIds(ids).subscribe(() => {
+        const stores = this.storeService.getAll();
+        const storeIds = stores.map(s => s.id);
+        this.service.getAllByStore(storeIds).subscribe((resp) => {
+          this.storages = resp.stores;
+        });
+      });
+    } else {
+      const storeIds = this.currentUserService.getStores().map(p => p.id);
       this.service.getAllByStore(storeIds).subscribe((resp) => {
         this.storages = resp.stores;
       });
-    });
+    }
+
+  }
+  isOwner() {
+    return this.currentUserService.isOwner();
   }
   openStorage(storage) {
     this.router.navigate([storage.id], { relativeTo: this.route });

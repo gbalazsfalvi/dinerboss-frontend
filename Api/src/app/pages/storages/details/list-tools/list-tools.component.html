@@ -1,4 +1,4 @@
-<button mat-stroked-button style="margin:10px" color="secondary" (click)="showHistory()">
+<button *ngIf="isOwner()" mat-stroked-button style="margin:10px" color="secondary" (click)="showHistory()">
     <mat-icon>history</mat-icon>
     <mat-label>Előzmények megtekintése</mat-label>
 </button>

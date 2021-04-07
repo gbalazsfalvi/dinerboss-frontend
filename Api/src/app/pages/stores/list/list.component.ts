@@ -44,11 +44,16 @@ export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> 
   }
   initDataSource(): void {
     const ids = this.currentUserService.getCompanies().map(p => p.id);
-    this.service.getStoresByCompIds(ids).subscribe(() => {
-      const stores = this.service.getAll();
-      const storeIds = stores.map(s => s.id);
-      this.storeIds = storeIds;
-    });
+    console.log(ids);
+    if (ids.length === 0) {
+      this.storeIds = this.currentUserService.getStores().map(p => p.id);
+    } else {
+      this.service.getStoresByCompIds(ids).subscribe(() => {
+        const stores = this.service.getAll();
+        const storeIds = stores.map(s => s.id);
+        this.storeIds = storeIds;
+      });
+    }
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
@@ -57,7 +62,7 @@ export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> 
   searchParams(): PageStoreSearch {
     this.id = this.route.snapshot.paramMap.get('id');
     const ids = this.currentUserService.getCompanies().map(p => p.id);
-    if (ids) {
+    if (ids.length > 0) {
       if (this.searchValueForm.value) {
         return {
           compIds: ids,
@@ -66,6 +71,14 @@ export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> 
       }
       return {
         compIds: ids,
+      };
+    }
+    const storeIds = this.currentUserService.getStores().map(p => p.id);
+
+    if (storeIds) {
+      return {
+        value: this.searchValueForm.value !== undefined ? this.searchValueForm.value : undefined,
+        storeIds
       };
     }
     if (this.id) {
@@ -86,6 +99,9 @@ export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> 
     }
     return {
     };
+  }
+  isOwner() {
+    return this.currentUserService.isOwner();
   }
   // tslint:disable-next-line:typedef
   localizeDate(date: Date) {
@@ -130,7 +146,5 @@ export class ListComponent extends BaseList<Store, StoreState, PageStoreSearch> 
       disableClose: true,
       data
     });
-
-
   }
 }

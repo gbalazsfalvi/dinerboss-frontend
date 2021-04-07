@@ -44,6 +44,8 @@ export class AssignAccountsComponent implements OnInit {
     if (this.availableCustomerList.length > 0) {
       this.service.getCustomersByStoreId({ storeId: this.data.store.id }).subscribe((resp) => {
         this.selectedCustomerList = toCustomers(resp.customers);
+      }, () => {
+
       });
     }
 

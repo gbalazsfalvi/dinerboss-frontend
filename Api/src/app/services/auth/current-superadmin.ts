@@ -1,4 +1,5 @@
 export interface CurrentSuperadmin {
+    id?: number;
     email?: string;
     firstName?: string;
     lastName?: string;
@@ -7,6 +8,7 @@ export interface CurrentSuperadmin {
 const STORAGE_KEY = 'currentSuperadmin';
 
 export class CurrentSuperadminProfileModel {
+    id?: number;
     email?: string;
     firstName?: string;
     lastName?: string;
@@ -22,12 +24,15 @@ export class CurrentSuperadminProfileModel {
     }
     // tslint:disable-next-line:typedef
     toJSON() {
+        console.log('asd' + this.role);
         return JSON.stringify({
+            id: this.id,
             email: this.email,
             firstName: this.firstName,
             lastName: this.lastName,
             role: this.role
         });
+
     }
 
     public save(currentSuperadmin: CurrentSuperadmin): void {
@@ -45,6 +50,7 @@ export class CurrentSuperadminProfileModel {
         this.firstName = undefined;
         this.lastName = undefined;
         this.role = undefined;
+        this.id = undefined;
     }
 
     isBase64(str): boolean {

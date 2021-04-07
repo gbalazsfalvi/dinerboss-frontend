@@ -34,7 +34,7 @@
             <input matInput name="comment" formControlName="comment" placeholder="Megjegyzés">
         </mat-form-field>
         <div class="col-lg-12"></div>
-        <form [formGroup]="checkoutForm" class="create-container">
+        <form *ngIf="checkouts && checkouts.length>0" [formGroup]="checkoutForm" class="create-container">
             <mat-slide-toggle formControlName="value" (change)="valueChange($event)">Kassza
                 módosítása (bevétel/kiadás)</mat-slide-toggle>
             <div class="col-lg-12"></div>

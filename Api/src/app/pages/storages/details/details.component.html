@@ -61,7 +61,7 @@
                 </button>
                 <div class="col-lg-12"></div>
                 <div class="col-lg-3"></div>
-                <button mat-raised-button color="warn" class="col-lg-6" style="margin-top: 10px;">
+                <button *ngIf="isOwner()" mat-raised-button color="warn" class="col-lg-6" style="margin-top: 10px;">
                     <mat-icon>delete</mat-icon>
                     <mat-label>Raktár törlése</mat-label>
                 </button>

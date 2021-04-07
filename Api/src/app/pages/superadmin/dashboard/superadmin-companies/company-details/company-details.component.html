@@ -5,10 +5,10 @@
         </button>
     </div>
     <h1 style="color: white;">
-        {{company.name}} Cég kezelése
+        {{company?.name}} Cég kezelése
     </h1>
 </mat-toolbar>
-<mat-card class="info-mat-card col-lg-6" style="margin-top: 20px;">
+<mat-card class="info-mat-card col-lg-6" style="margin-top: 10px;">
     <mat-card-title class="primary-color">Cég adatok</mat-card-title>
     <mat-card-content *ngIf="company" class="width-100">
         <div class="row card-row">
@@ -17,7 +17,7 @@
                     Cég neve</span>
             </div>
             <div class="col-lg-6">
-                <span *ngIf="company.name">{{company.name}}</span>
+                <span *ngIf="company.name">{{company?.name}}</span>
             </div>
         </div>
         <div class="row card-row">
@@ -26,7 +26,7 @@
                     Alapítás dátuma</span>
             </div>
             <div class="col-lg-6">
-                <span *ngIf="company.founded">{{localizeDate(company.founded)}}</span>
+                <span *ngIf="company.founded">{{localizeDate(company?.founded)}}</span>
                 <span *ngIf="!company.founded">-</span>
 
             </div>
@@ -37,7 +37,7 @@
                     Cég bejegyzett címe</span>
             </div>
             <div class="col-lg-6">
-                <span *ngIf="company.address">{{company.address}}</span>
+                <span *ngIf="company.address">{{company?.address}}</span>
             </div>
         </div>
     </mat-card-content>
@@ -63,11 +63,12 @@
                     (changedItemsEvent)="ownerChanged($event)">
                 </app-base-picklist>
             </div>
+            <button style="margin-left: 500px; margin-top: -20px;" color="accent" mat-raised-button
+                [disabled]="ownerForm.invalid" (click)="onSaveOwners()">
+                <mat-label>Mentés</mat-label>
+            </button>
         </form>
-        <button style="margin: 10px;" color="accent" mat-raised-button [disabled]="ownerForm.invalid"
-            (click)="onSaveOwners()">
-            <mat-label>Mentés</mat-label>
-        </button>
+
     </mat-tab>
     <mat-tab label="Cég adatok szerkesztése">
         <form [formGroup]="companyForm" class="create-container">

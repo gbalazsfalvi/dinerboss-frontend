@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LeagueService } from 'src/app/services/domain/league/league.service';
+import { LeagueService } from 'src/app/services/domain/league/superadmin.service';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs/operators';

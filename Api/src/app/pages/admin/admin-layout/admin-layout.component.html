@@ -39,13 +39,13 @@
         </div>
 
         <ul>
-            <li (click)="openCompanies()">
+            <li (click)="openCompanies()" *ngIf="isOwner()">
                 <mat-icon matTooltip="Cégek" [matTooltipPosition]="'right'">account_balance</mat-icon>
             </li>
             <li (click)="openStores()">
                 <mat-icon matTooltip="Üzletek" [matTooltipPosition]="'right'">storefront</mat-icon>
             </li>
-            <li (click)="openCustomers()">
+            <li (click)="openCustomers()" *ngIf="isOwner()">
                 <mat-icon matTooltip="Ügyfelek" [matTooltipPosition]="'right'">people</mat-icon>
             </li>
             <li (click)="openCommodities()">
@@ -57,10 +57,10 @@
             <li (click)="openCheckout()">
                 <mat-icon matTooltip="Kasszák" [matTooltipPosition]="'right'">attach_money</mat-icon>
             </li>
-            <li (click)="openReport()">
+            <li (click)="openReport()" *ngIf="isOwner()">
                 <mat-icon matTooltip="Jelentések" [matTooltipPosition]="'right'">list_alt</mat-icon>
             </li>
-            <li (click)="openStatistics()">
+            <li (click)="openStatistics()" *ngIf="isOwner()">
                 <mat-icon matTooltip="Statisztikák" [matTooltipPosition]="'right'">insert_chart_outlined</mat-icon>
             </li>
             <li (click)="doDestroy()">

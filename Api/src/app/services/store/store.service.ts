@@ -61,6 +61,23 @@ export class StoreService extends BasePageableAkitaService<Store, StoreState, Pa
             })
         );
     }
+    getStoresByCmpIds(compIds: number[]): Observable<PageStoresResponse> {
+        return this.controller.pageStores({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+                compIds
+            }
+        }).pipe(
+            map((response: PageStoresResponse) => {
+                return response;
+            })
+        );
+    }
     getStoresByCompIds(compIds: number[]) {
         return this.controller.pageStores({
             page: {

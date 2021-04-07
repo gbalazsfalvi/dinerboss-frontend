@@ -2,10 +2,10 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AdminLayoutComponent } from './pages/admin/admin-layout/admin-layout.component';
 import { AdminGuard } from './pages/admin/admin.guard';
-import { SuperadminGuard } from './pages/example/superadmin.guard';
 import { ReportGuard } from './pages/report/report.guard';
 import { CreateStoreComponent } from './pages/superadmin/dashboard/superadmin-stores/create-store/create-store.component';
 import { SuperadminLayoutComponent } from './pages/superadmin/superadmin-layout/superadmin-layout.component';
+import { SuperadminGuard } from './pages/superadmin/superadmin.guard';
 
 const routes: Routes = [
   {

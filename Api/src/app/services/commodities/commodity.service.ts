@@ -96,5 +96,22 @@ export class CommodityService extends BasePageableAkitaService<Commodity, Commod
             })
         );
     }
+    getByCpIds(compIds: number[]): Observable<PageCommodityResponse> {
+        return this.controller.pageCommodity({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+                compIds
+            }
+        }).pipe(
+            map((response: PageCommodityResponse) => {
+                return response;
+            })
+        );
+    }
 
 }

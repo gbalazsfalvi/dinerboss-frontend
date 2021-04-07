@@ -2,7 +2,9 @@ import { Route } from '@angular/compiler/src/core';
 import { AfterViewInit, Component, ElementRef, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from 'src/app/menu-item';
-import { SuperadminService } from 'src/app/services/domain/league/league.service';
+import { CurrentSuperadminProfileModel } from 'src/app/services/auth/current-superadmin';
+import { CurrentSuperadminService } from 'src/app/services/auth/current-superadmin.service';
+import { SuperadminService } from 'src/app/services/domain/league/superadmin.service';
 
 @Component({
   selector: 'app-landing',
@@ -33,7 +35,7 @@ export class LandingComponent implements OnInit, AfterViewInit {
       icon: 'login'
     },
   ];
-  constructor(private elementRef: ElementRef, private app: SuperadminService, private router: Router) { }
+  constructor(private elementRef: ElementRef, private router: Router) { }
   ngOnInit(): void {
 
   }
@@ -43,6 +45,7 @@ export class LandingComponent implements OnInit, AfterViewInit {
   // tslint:disable-next-line:typedef
   loginSuperadmin() {
     this.router.navigate(['loginsuperadmin']);
+
   }
   loginAdmin() {
     this.router.navigate(['loginuser']);

@@ -11,6 +11,7 @@ import { BaseList } from 'src/app/services/common/datasource-template/base-list'
 import { DateUtil } from 'src/app/services/common/date-util';
 import { NotificationService } from 'src/app/services/common/notification.service';
 import { CompanyService } from 'src/app/services/company/company.service';
+import { Store } from 'src/app/services/store/store.model';
 import { StoreService } from 'src/app/services/store/store.service';
 import { PageCommoditySearch, PageStoreSearch } from 'src/app/shared/openapi';
 
@@ -21,8 +22,12 @@ import { PageCommoditySearch, PageStoreSearch } from 'src/app/shared/openapi';
 })
 export class ListCommoditiesComponent extends BaseList<Commodity, CommodityState, PageCommoditySearch> {
   searchValueForm: FormControl = new FormControl();
+  storeForm: FormControl = new FormControl();
+
   id: string;
   storeIds: number[];
+  store: Store;
+  compIds;
   constructor(
     private service: CommodityService,
     private router: Router,
@@ -30,6 +35,7 @@ export class ListCommoditiesComponent extends BaseList<Commodity, CommodityState
     private dialog: MatDialog,
     private notify: NotificationService,
     private currentUserService: CurrentUserService,
+    private storeService: StoreService,
     private companyService: CompanyService
   ) {
     super(service, router);
@@ -43,9 +49,11 @@ export class ListCommoditiesComponent extends BaseList<Commodity, CommodityState
   }
   initFilter(): void {
     this.searchControlInit(this.searchValueForm);
+
   }
   initDataSource(): void {
     const ids = this.currentUserService.getCompanies().map(p => p.id);
+
     /* this.service.getStoresByCompIds(ids).subscribe(() => {
       const stores = this.service.getAll();
       const storeIds = stores.map(s => s.id);
@@ -54,12 +62,25 @@ export class ListCommoditiesComponent extends BaseList<Commodity, CommodityState
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
-    this.loadDataSource();
+    if (ids.length === 0) {
+      const storeIds = this.currentUserService.getStores().map(p => p.id);
+      this.companyService.getByStoreIds({ storeIds }).subscribe((resp) => {
+        this.compIds = resp.companies.map(p => p.id);
+        this.loadDataSource({ compIds: this.compIds });
+
+      });
+    } else {
+      this.loadDataSource();
+    }
+
   }
 
   searchParams(): PageStoreSearch {
     const ids = this.currentUserService.getCompanies().map(p => p.id);
-    if (ids) {
+
+
+
+    if (ids.length > 0) {
       if (this.searchValueForm.value) {
         return {
           compIds: ids,
@@ -69,6 +90,15 @@ export class ListCommoditiesComponent extends BaseList<Commodity, CommodityState
       return {
         compIds: ids,
       };
+    } else if (ids.length === 0) {
+
+      return {
+        value: this.searchValueForm.value !== undefined ? this.searchValueForm.value : undefined,
+        compIds: this.compIds
+      };
+
+
+
     }
     return {
     };
@@ -76,6 +106,9 @@ export class ListCommoditiesComponent extends BaseList<Commodity, CommodityState
   // tslint:disable-next-line:typedef
   localizeDate(date: Date) {
     return DateUtil.getDate(date);
+  }
+  isOwner() {
+    return this.currentUserService.isOwner();
   }
   onCreate() {
     this.router.navigate(['create'], { relativeTo: this.route });

@@ -53,6 +53,11 @@ export class CurrentUserService {
     isAuthorized(): boolean {
         const adminRole = 2;
         const currentRole = this.getRole();
-        return (adminRole === currentRole);
+        console.log(currentRole);
+
+        return (adminRole <= currentRole);
+    }
+    isOwner() {
+        return (this.getRole() === 2);
     }
 }

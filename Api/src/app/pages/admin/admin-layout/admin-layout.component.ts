@@ -27,6 +27,9 @@ export class AdminLayoutComponent implements OnInit {
   ngOnInit() {
     this.userName = this.service.getFirstName() + ' ' + this.service.getLastName();
   }
+  isOwner() {
+    return this.service.isOwner();
+  }
   openCompanies(): void {
     this.router.navigate(['/admin']);
   }

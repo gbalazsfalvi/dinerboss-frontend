@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+import { CurrentUserService } from 'src/app/services/auth/current-user.service';
 import { CommodityService } from 'src/app/services/commodities/commodity.service';
 import { NotificationService } from 'src/app/services/common/notification.service';
 import { Storage } from 'src/app/services/storage/storage.model';
@@ -18,6 +19,7 @@ export class DetailsComponent implements OnInit {
     private route: ActivatedRoute,
     private service: StorageService,
     private notify: NotificationService,
+    private currentUserService: CurrentUserService
   ) { }
 
   ngOnInit(): void {
@@ -35,5 +37,8 @@ export class DetailsComponent implements OnInit {
   }
   registerTools() {
     this.router.navigate(['register-tool'], { relativeTo: this.route });
+  }
+  isOwner() {
+    return this.currentUserService.isOwner();
   }
 }

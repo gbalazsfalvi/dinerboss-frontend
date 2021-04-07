@@ -64,8 +64,12 @@ export class CreateComponent implements OnInit {
         this.notify.successMessage('Felhasználó létrehozása sikeres.');
         if (this.customerForm.get('store').value) {
           this.service.getByEmail(this.loginForm.get('email').value).subscribe((resp2) => {
-            this.storeService.assignUsers({ storeId: this.customerForm.get('store').value.id, userIds: [resp2.admin.id] }).subscribe();
-            this.navigateToParent();
+            this.service.getByStoreIds([this.customerForm.get('store').value.id]).subscribe((resp3) => {
+              const ids = resp3.data.map(p => p.id);
+              ids.push(resp2.admin.id);
+              this.storeService.assignUsers({ storeId: this.customerForm.get('store').value.id, userIds: ids }).subscribe();
+              this.navigateToParent();
+            });
           });
         }
       }

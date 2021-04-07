@@ -74,7 +74,8 @@ paths:
     $ref: './company/company.yaml#/paths/~1company~1stat-store-incomes'
   /company/stat-store-reports:
     $ref: './company/company.yaml#/paths/~1company~1stat-store-reports'
-
+  /company/get-by-storeids:
+    $ref: './company/company.yaml#/paths/~1company~1get-by-storeids'
   #Store
   /store/page:
     $ref: './store/store.yaml#/paths/~1store~1page'

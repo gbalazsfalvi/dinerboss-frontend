@@ -6,7 +6,7 @@
 </mat-toolbar>
 <mat-toolbar style="background-color: #f5f5f5;" class="margin-top-10">
     <div class="table-toolbar width-100">
-        <button mat-raised-button (click)="onCreate()">
+        <button *ngIf="isOwner()" mat-raised-button (click)="onCreate()">
             <mat-icon>add</mat-icon>
             <mat-label>Új</mat-label>
         </button>
@@ -96,16 +96,19 @@
             <mat-label [translate]="'label.actions'">Műveletek</mat-label>
         </mat-header-cell>
         <mat-cell *matCellDef="let row">
-            <button mat-icon-button matTooltip="Módosítás" matTooltipPosition="above" (click)="onEdit(row)">
+            <button *ngIf="isOwner()" mat-icon-button matTooltip="Módosítás" matTooltipPosition="above"
+                (click)="onEdit(row)">
                 <mat-icon color="accent">edit</mat-icon>
             </button>
             <button mat-icon-button matTooltip="Tranzakció" matTooltipPosition="above" (click)="onTransaction(row)">
                 <mat-icon color="accent">request_quote</mat-icon>
             </button>
-            <button mat-icon-button matTooltip="Előzmények" matTooltipPosition="above" (click)="onHistory(row)">
+            <button *ngIf="isOwner()" mat-icon-button matTooltip="Előzmények" matTooltipPosition="above"
+                (click)="onHistory(row)">
                 <mat-icon color="accent">history_edu</mat-icon>
             </button>
-            <button mat-icon-button matTooltip="Törlés" matTooltipPosition="above" (click)="onDelete(row)">
+            <button *ngIf="isOwner()" mat-icon-button matTooltip="Törlés" matTooltipPosition="above"
+                (click)="onDelete(row)">
                 <mat-icon color="warn">delete</mat-icon>
             </button>
 

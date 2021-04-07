@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 // tslint:disable-next-line:max-line-length
-import { AssignOwnersResponse, CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, CustomerProfileDTO, DeleteCompanyResponse, GetByCompanyIdResponse, GetCompanyByNameResponse, GetStoreIncomesRequest, GetStoreIncomesResponse, GetStoreReportsRequest, GetStoreReportsResponse, ModifyCompanyRequest, ModifyCompanyResponse, PageCompaniesResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
+import { AssignOwnersResponse, CompanyControllerService, CreateCompanyDTO, CreateCompanyResponse, CustomerProfileDTO, DeleteCompanyResponse, GetByCompanyIdResponse, GetByStoreIdsRequest, GetByStoreIdsResponse, GetCompanyByNameResponse, GetStoreIncomesRequest, GetStoreIncomesResponse, GetStoreReportsRequest, GetStoreReportsResponse, ModifyCompanyRequest, ModifyCompanyResponse, PageCompaniesResponse, PageCompaniesSearch } from 'src/app/shared/openapi';
 import { environment } from 'src/environments/environment';
 import { BasePageableAkitaService } from '../common/datasource-template/akita/akita.service';
 import { LoaderService } from '../common/loader.service';
@@ -65,6 +65,30 @@ export class CompanyService extends BasePageableAkitaService<Company, CompanySta
     modify(dto: ModifyCompanyRequest): Observable<ModifyCompanyResponse> {
         return this.controller.modifyCompany(dto).pipe(
             map((response: ModifyCompanyResponse) => {
+                return response;
+            })
+        );
+    }
+    getByStoreIds(dto: GetByStoreIdsRequest): Observable<GetByStoreIdsResponse> {
+        return this.controller.getByStoreIds(dto).pipe(
+            map((response: ModifyCompanyResponse) => {
+                return response;
+            })
+        );
+    }
+    getByCompIds(compIds: number[]): Observable<PageCompaniesResponse> {
+        return this.controller.pageCompanies({
+            page: {
+                pageNumber: 0,
+                pageSize: 200,
+                sortOrder: {
+                }
+            },
+            search: {
+                compIds
+            }
+        }).pipe(
+            map((response: PageCompaniesResponse) => {
                 return response;
             })
         );

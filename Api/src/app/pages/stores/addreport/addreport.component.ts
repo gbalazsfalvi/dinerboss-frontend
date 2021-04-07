@@ -45,9 +45,8 @@ export class AddreportComponent implements OnInit {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-    this.checkoutService.refreshById(id).subscribe(() => {
-      this.checkouts = this.checkoutService.getAll();
-      console.log(this.checkouts);
+    this.checkoutService.getChById(Number(id)).subscribe((resp) => {
+      this.checkouts = resp.data;
     });
     this.store = this.service.getById(id);
     const ids = this.currentUserService.getCompanies().map(p => p.id);

@@ -185,6 +185,11 @@ components:
               minItems: 1
               items:
                 $ref: '../common/common.yaml#/components/schemas/id'
+            storeIds:
+              type: array
+              minItems: 1
+              items:
+                $ref: '../common/common.yaml#/components/schemas/id'
     DeleteStoreRequest:
       type: object
       properties:

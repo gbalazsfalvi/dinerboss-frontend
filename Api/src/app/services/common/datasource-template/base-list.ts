@@ -30,7 +30,7 @@ export abstract class BaseList<T extends Identifiable<S>, S extends EntityState<
   abstract initColumnsOnDevice(): string[];
   abstract initFilter(): void;
   abstract initDataSource(): void;
-  abstract searchParams(): F;
+  abstract searchParams(params?): F;
 
 
   constructor(
@@ -76,8 +76,8 @@ export abstract class BaseList<T extends Identifiable<S>, S extends EntityState<
       .add(mergedSubscription);
   }
 
-  public loadDataSource(): void {
-    this.dataSource.loadData(this.defaultPage());
+  public loadDataSource(params?): void {
+    this.dataSource.loadData(this.defaultPage(params));
   }
 
   getStoredPage(): BasePageableRequest<F> {
@@ -126,18 +126,33 @@ export abstract class BaseList<T extends Identifiable<S>, S extends EntityState<
     }
   }
 
-  defaultPage(): BasePageableRequest<F> {
-    return {
-      params: this.searchParams(),
-      page: {
-        sortOrder: {
-          orderBy: this.sort.active,
-          direction: this.sort.direction.toUpperCase()
-        },
-        pageNumber: this.paginator.pageIndex,
-        pageSize: this.paginator.pageSize
-      }
-    } as BasePageableRequest<F>;
+  defaultPage(params?): BasePageableRequest<F> {
+    if (params) {
+      return {
+        params,
+        page: {
+          sortOrder: {
+            orderBy: this.sort.active,
+            direction: this.sort.direction.toUpperCase()
+          },
+          pageNumber: this.paginator.pageIndex,
+          pageSize: this.paginator.pageSize
+        }
+      } as BasePageableRequest<F>;
+
+    } else {
+      return {
+        params: this.searchParams(),
+        page: {
+          sortOrder: {
+            orderBy: this.sort.active,
+            direction: this.sort.direction.toUpperCase()
+          },
+          pageNumber: this.paginator.pageIndex,
+          pageSize: this.paginator.pageSize
+        }
+      } as BasePageableRequest<F>;
+    }
   }
 
   isSelected(row: T) {

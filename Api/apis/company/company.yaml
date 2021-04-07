@@ -39,6 +39,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CreateCompanyResponse"
+  /company/get-by-storeids:
+    post:
+      tags:
+        - company-controller
+      operationId: getByStoreIds
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetByStoreIdsRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetByStoreIdsResponse"
   /company/modify:
     post:
       tags:
@@ -273,6 +290,24 @@ components:
               minItems: 1
               items:
                 $ref: '../customer/customer.yaml#/components/schemas/CustomerProfileDTO'
+    GetByStoreIdsRequest:
+      type: object
+      properties:
+        storeIds:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../common/common.yaml#/components/schemas/id'
+    GetByStoreIdsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            companies:
+              type: array
+              minItems: 1
+              items:
+                $ref: '#/components/schemas/CompanyDTO'
     GetStoreIncomesRequest:
       type: object
       properties:
@@ -301,14 +336,14 @@ components:
         days:
           $ref: '../common/common.yaml#/components/schemas/id'
     GetStoreReportsResponse:
-        allOf:
-          - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
-          - type: object
-            properties:
-              data:
-                type: array
-                items:
-                  $ref: '#/components/schemas/StoreIncomeDTO'
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/StoreIncomeDTO'
     ModifyCompanyRequest:
       type: object
       properties:

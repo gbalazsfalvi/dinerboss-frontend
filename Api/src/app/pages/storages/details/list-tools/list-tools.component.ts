@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
+import { CurrentUserService } from 'src/app/services/auth/current-user.service';
 import { NotificationService } from 'src/app/services/common/notification.service';
 import { toStorage } from 'src/app/services/storage/storage.model';
 import { StorageService } from 'src/app/services/storage/storage.service';
@@ -22,6 +23,7 @@ export class ListToolsComponent implements OnInit {
     private service: StorageService,
     private notify: NotificationService,
     private dialog: MatDialog,
+    private currentUserService: CurrentUserService
 
   ) { }
 
@@ -43,6 +45,9 @@ export class ListToolsComponent implements OnInit {
         this.data = resp2.data;
       });
     }
+  }
+  isOwner() {
+    return this.currentUserService.isOwner();
   }
   showHistory() {
     this.dialog.open(ListToolregComponent, {

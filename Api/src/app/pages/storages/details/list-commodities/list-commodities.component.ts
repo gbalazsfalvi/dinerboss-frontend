@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
+import { CurrentUser } from 'src/app/services/auth/current-user';
+import { CurrentUserService } from 'src/app/services/auth/current-user.service';
 import { NotificationService } from 'src/app/services/common/notification.service';
 import { Storage } from 'src/app/services/storage/storage.model';
 import { StorageService } from 'src/app/services/storage/storage.service';
@@ -22,6 +24,7 @@ export class ListCommoditiesComponent implements OnInit {
     private service: StorageService,
     private notify: NotificationService,
     private dialog: MatDialog,
+    private currentUserService: CurrentUserService
 
   ) { }
 
@@ -42,6 +45,9 @@ export class ListCommoditiesComponent implements OnInit {
         this.data = resp2.data;
       });
     }
+  }
+  isOwner() {
+    return this.currentUserService.isOwner();
   }
   showData(data) {
     const deleteTitle = 'Üzlet törlése';

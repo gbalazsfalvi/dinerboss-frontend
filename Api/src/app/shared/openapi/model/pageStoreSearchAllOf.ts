@@ -15,5 +15,6 @@ export interface PageStoreSearchAllOf {
     name?: string;
     compid?: number;
     compIds?: Array<number>;
+    storeIds?: Array<number>;
 }
 

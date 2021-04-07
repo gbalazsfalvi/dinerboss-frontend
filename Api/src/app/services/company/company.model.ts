@@ -11,7 +11,11 @@ export interface Company extends Identifiable<CompanyState> {
     owners: Array<CustomerProfileDO>;
 }
 export function toCompanies(organizationsDTO: CompanyDTO[]): Company[] {
-    return organizationsDTO.map(dto => toCompany(dto));
+    if (organizationsDTO) {
+        return organizationsDTO.map(dto => toCompany(dto));
+    } else {
+        return [];
+    }
 }
 
 export function toCompany(companyDTO: CompanyDTO): Company {

@@ -52,27 +52,50 @@ export class ListComponent extends BaseList<Checkout, CheckoutState, PageCheckou
   initDataSource(): void {
 
     const ids = this.currentUserService.getCompanies().map(p => p.id);
-    this.storeService.getStoresByCompIds(ids).subscribe(() => {
-      const stores = this.storeService.getAll();
-      this.storeIds = stores.map(s => s.id);
-      console.log(this.storeIds);
+    if (ids.length > 0) {
+      this.storeService.getStoresByCompIds(ids).subscribe(() => {
+        const stores = this.storeService.getAll();
+        this.storeIds = stores.map(s => s.id);
+        this.loadDataSource();
+        this.sort.direction = 'asc';
+        this.paginator.pageIndex = 0;
+        this.paginator.pageSize = 10;
+      });
+    } else {
       this.loadDataSource();
-      this.sort.direction = 'asc';
       this.paginator.pageIndex = 0;
       this.paginator.pageSize = 10;
-    });
+    }
+
+  }
+  isOwner() {
+    return this.currentUserService.isOwner();
   }
   searchParams(): PageCheckoutSearch {
-
-    if (this.searchValueForm.value) {
+    const ids = this.currentUserService.getCompanies().map(p => p.id);
+    const storeIds = this.currentUserService.getStores().map(p => p.id);
+    if (ids.length > 0) {
+      if (this.searchValueForm.value) {
+        return {
+          storeIds: this.storeIds,
+          value: this.searchValueForm.value
+        };
+      }
       return {
         storeIds: this.storeIds,
-        value: this.searchValueForm.value
+      };
+    } else {
+      if (this.searchValueForm.value) {
+        return {
+          storeIds,
+          value: this.searchValueForm.value
+        };
+      }
+      return {
+        storeIds
       };
     }
-    return {
-      storeIds: this.storeIds,
-    };
+
   }
 
   // tslint:disable-next-line:typedef

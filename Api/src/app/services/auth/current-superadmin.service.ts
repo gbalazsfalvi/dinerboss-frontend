@@ -44,7 +44,7 @@ export class CurrentSuperadminService {
 
         const adminRole = 1;
         const currentRole = this.getRole();
-        return (adminRole === currentRole);
+        return (sessionStorage.getItem('currentSuperadmin') !== null);
 
     }
 }

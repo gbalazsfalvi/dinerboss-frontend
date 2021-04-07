@@ -7,6 +7,7 @@ import { CurrentUserService } from 'src/app/services/auth/current-user.service';
 import { BaseList } from 'src/app/services/common/datasource-template/base-list';
 import { DateUtil } from 'src/app/services/common/date-util';
 import { NotificationService } from 'src/app/services/common/notification.service';
+import { CompanyService } from 'src/app/services/company/company.service';
 import { Tool } from 'src/app/services/tool/tool.model';
 import { ToolService } from 'src/app/services/tool/tool.service';
 import { ToolState } from 'src/app/services/tool/tool.store';
@@ -21,13 +22,15 @@ export class ListToolsComponent extends BaseList<Tool, ToolState, PageCommodityS
   searchValueForm: FormControl = new FormControl();
   id: string;
   storeIds: number[];
+  compIds;
   constructor(
     private service: ToolService,
     private router: Router,
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private notify: NotificationService,
-    private currentUserService: CurrentUserService
+    private currentUserService: CurrentUserService,
+    private companyService: CompanyService
   ) {
     super(service, router);
   }
@@ -43,19 +46,25 @@ export class ListToolsComponent extends BaseList<Tool, ToolState, PageCommodityS
   }
   initDataSource(): void {
     const ids = this.currentUserService.getCompanies().map(p => p.id);
-    /* this.service.getStoresByCompIds(ids).subscribe(() => {
-      const stores = this.service.getAll();
-      const storeIds = stores.map(s => s.id);
-      this.storeIds = storeIds;
-    }); */
+
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
-    this.loadDataSource();
+
+    if (ids.length === 0) {
+      const storeIds = this.currentUserService.getStores().map(p => p.id);
+      this.companyService.getByStoreIds({ storeIds }).subscribe((resp) => {
+        this.compIds = resp.companies.map(p => p.id);
+        this.loadDataSource({ compIds: this.compIds });
+
+      });
+    } else {
+      this.loadDataSource();
+    }
   }
   searchParams(): PageStoreSearch {
     const ids = this.currentUserService.getCompanies().map(p => p.id);
-    if (ids) {
+    if (ids.length > 0) {
       if (this.searchValueForm.value) {
         return {
           compIds: ids,
@@ -65,9 +74,13 @@ export class ListToolsComponent extends BaseList<Tool, ToolState, PageCommodityS
       return {
         compIds: ids,
       };
+    } else {
+      return {
+        value: this.searchValueForm.value !== undefined ? this.searchValueForm.value : undefined,
+        compIds: this.compIds
+      };
     }
-    return {
-    };
+
   }
   // tslint:disable-next-line:typedef
   localizeDate(date: Date) {
@@ -75,6 +88,9 @@ export class ListToolsComponent extends BaseList<Tool, ToolState, PageCommodityS
   }
   onCreate() {
     this.router.navigate(['create-tool'], { relativeTo: this.route });
+  }
+  isOwner() {
+    return this.currentUserService.isOwner();
   }
   onDelete(row) {
     const deleteTitle = 'Eszköz törlése';
